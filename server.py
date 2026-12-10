@@ -134,7 +134,6 @@ def serve_file(filename):
 @app.route("/favicon.ico")
 def favicon():
     return serve_file("melisya_chiusa.png")
-
 @app.route("/spiega", methods=["POST"])
 def spiega():
     ok, piano, rimasti = check_allowance()
