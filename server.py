@@ -268,8 +268,8 @@ def study_manifest():
         "background_color": "#ffffff",
         "theme_color": "#1d4ed8",
         "icons": [
-            {"src": "https://melisya.app", "sizes": "192x192", "type": "image/png"},
-            {"src": "https://melisya.app", "sizes": "512x512", "type": "image/png"}
+            {"src": "/file/melisya_chiusa.png", "sizes": "192x192", "type": "image/png"},
+            {"src": "/file/melisya_chiusa.png", "sizes": "512x512", "type": "image/png"}
         ]
 
     })
