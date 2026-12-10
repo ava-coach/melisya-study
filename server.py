@@ -131,6 +131,10 @@ def serve_file(filename):
     if os.path.exists(os.path.join(static_dir, filename)):
         return send_from_directory(static_dir, filename)
     return send_from_directory(app.root_path, filename)
+@app.route("/favicon.ico")
+def favicon():
+    return serve_file("melisya_chiusa.png")
+
 @app.route("/spiega", methods=["POST"])
 def spiega():
     ok, piano, rimasti = check_allowance()
