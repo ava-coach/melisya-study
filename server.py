@@ -254,7 +254,20 @@ def auth_me():
         return jsonify({"authenticated": False})
     prof = get_user_profile(user["id"])
     return jsonify({"authenticated": True, "user": user, "plan": prof.get("plan") or "free"})
-
+@app.route("/manifest.json")
+def study_manifest():
+    return jsonify({
+        "name": "Melisya Study — Personal AI Tutor",
+        "short_name": "Melisya Study",
+        "start_url": "/",
+        "display": "standalone",
+        "background_color": "#ffffff",
+        "theme_color": "#1d4ed8",
+        "icons": [
+            {"src": "https://melisya.app", "sizes": "192x192", "type": "image/png"},
+            {"src": "https://melisya.app", "sizes": "512x512", "type": "image/png"}
+        ]
+    })
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 5000))
     app.run(host="0.0.0.0", port=port)
