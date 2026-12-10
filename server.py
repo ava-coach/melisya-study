@@ -267,6 +267,7 @@ def study_manifest():
             {"src": "https://melisya.app", "sizes": "192x192", "type": "image/png"},
             {"src": "https://melisya.app", "sizes": "512x512", "type": "image/png"}
         ]
+
     })
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 5000))
