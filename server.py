@@ -1,5 +1,6 @@
 import os
 import json
+import uuid
 import base64
 import urllib.parse
 import urllib.request
@@ -98,7 +99,7 @@ def genera_audio(testo):
     if not testo:
         return ""
     try:
-        speech = client.audio.speech.create(model="tts-1", voice="nova", input=testo[:800])
+        speech = client.audio.speech.create(model="tts-1", voice="nova", input=testo[:900])
         b64 = base64.b64encode(speech.content).decode("utf-8")
         return f"data:audio/mp3;base64,{b64}"
     except Exception:
@@ -108,19 +109,31 @@ def genera_audio(testo):
 def index():
     return render_template("index.html")
 
-@app.route("/file/<path:filename>")
-def serve_file(filename):
-    if os.path.exists(os.path.join("static", filename)):
-        return send_from_directory("static", filename)
-    return send_from_directory(".", filename)
+@app.route("/trascrivi_voce", methods=["POST"])
+def trascrivi_voce():
+    if "audio" not in request.files:
+        return jsonify({"errore": "Audio mancante"}), 400
+    f = request.files["audio"]
+    temp_path = f"/tmp/study_{uuid.uuid4().hex}.webm"
+    f.save(temp_path)
+    try:
+        with open(temp_path, "rb") as af:
+            tr = client.audio.transcriptions.create(model="whisper-1", file=af)
+            return jsonify({"testo": (tr.text or "").strip()})
+    except Exception as e:
+        return jsonify({"errore": str(e)}), 500
+    finally:
+        if os.path.exists(temp_path):
+            os.remove(temp_path)
 
 @app.route("/spiega", methods=["POST"])
 def spiega():
     ok, piano, rimasti = check_allowance()
     if not ok:
-        msg = "Hai esaurito le 4 domande gratuite da ospite! Accedi gratis o attiva Melisya Pro su melisya.app per studiare senza limiti." if piano == "guest" else "Hai raggiunto il limite giornaliero gratuito! Attiva Melisya Pro per spiegazioni e simulazioni illimitate."
+        msg = "Hai esaurito le 4 domande gratuite da ospite! Registrati gratis o attiva Melisya Pro per studiare senza limiti." if piano == "guest" else "Hai raggiunto il limite giornaliero gratuito! Attiva Melisya Pro per spiegazioni e simulazioni illimitate."
         return jsonify({"errore": msg, "upgrade_required": True}), 403
 
+    lingua_studio = (request.form.get("lingua_studio") or "Italian").strip()
     materia = (request.form.get("materia") or "Generale").strip()
     livello = (request.form.get("livello") or "Scuola Superiore").strip()
     modalita = (request.form.get("modalita") or "spiegazione").strip()
@@ -145,25 +158,27 @@ def spiega():
             img_data_url = f"data:{mime};base64,{base64.b64encode(raw).decode('utf-8')}"
 
     if not domanda and not testo_allegato and not img_data_url:
-        return jsonify({"errore": "Scrivi una domanda oppure carica una foto o un PDF degli appunti."}), 400
+        return jsonify({"errore": "Scrivi o detta una domanda, oppure carica una foto o un PDF."}), 400
 
     sys_prompt = (
-        f"Sei Melisya Study, una tutor didattica AI chiara, paziente e rigorosa. "
+        f"Sei Melisya, una tutor AI empatica, chiara e rigorosa. "
+        f"Lingua in cui devi rispondere e insegnare: {lingua_studio}. "
         f"Materia: {materia}. Livello studente: {livello}. Modalità: {modalita}. "
         f"Regole didattiche:\n"
-        f"- Se modalità è 'spiegazione': spiega il concetto o risolvi l'esercizio passo-passo con linguaggio chiaro, esempi concreti e parole chiave evidenziate.\n"
-        f"- Se modalità è 'mappa': crea una mappa concettuale strutturata a punti gerarchici facile da memorizzare.\n"
-        f"- Se modalità è 'interrogazione': fai UNA domanda d'esame/interrogazione mirata sull'argomento o valuta la risposta dello studente dando un voto (es. 8/10), punti forti e cosa ripassare.\n"
+        f"- Rispondi interamente in {lingua_studio}.\n"
+        f"- Se modalità è 'spiegazione': spiega il concetto o risolvi l'esercizio passo-passo con chiarezza, esempi concreti e struttura ordinata (senza simboli inutili per screen reader).\n"
+        f"- Se modalità è 'mappa': crea una mappa concettuale gerarchica chiara e facile da memorizzare.\n"
+        f"- Se modalità è 'interrogazione': poni UNA domanda d'esame/interrogazione mirata oppure valuta la risposta dello studente dando voto, punti forti e lacune.\n"
         f"- Restituisci SEMPRE e SOLO un JSON valido con 3 chiavi:\n"
-        f'  "risposta": testo completo ben formattato,\n'
-        f'  "sintesi_vocale": riassunto orale di 2-3 frasi chiare da leggere ad alta voce,\n'
+        f'  "risposta": testo completo,\n'
+        f'  "sintesi_vocale": riassunto orale di 2-3 frasi chiare in {lingua_studio} da leggere ad alta voce,\n'
         f'  "quiz": [{{"domanda": "...", "opzioni": ["A", "B", "C"], "corretta": 0}}]'
     )
 
     user_content = []
     testo_totale = domanda or "Analizza il materiale allegato e aiutami a studiarlo."
     if testo_allegato:
-        testo_totale += f"\n\nTesto estratto dal PDF dello studente:\n{testo_allegato}"
+        testo_totale += f"\n\nTesto estratto dal PDF:\n{testo_allegato}"
     user_content.append({"type": "text", "text": testo_totale})
     if img_data_url:
         user_content.append({"type": "image_url", "image_url": {"url": img_data_url}})
@@ -198,6 +213,21 @@ def spiega():
         })
     except Exception as e:
         return jsonify({"errore": f"Errore AI: {str(e)}"}), 500
+
+@app.route("/auth/signup", methods=["POST"])
+def auth_signup():
+    data = request.get_json(silent=True) or {}
+    email = (data.get("email") or "").strip().lower()
+    password = data.get("password") or ""
+    if not email or len(password) < 6:
+        return jsonify({"errore": "Inserisci email valida e password di almeno 6 caratteri."}), 400
+    res = sb_request("/auth/v1/signup", "POST", {"email": email, "password": password})
+    user_obj = res.get("user") if isinstance(res, dict) and "user" in res else res
+    if isinstance(user_obj, dict) and user_obj.get("id"):
+        session["user"] = {"id": user_obj["id"], "email": email}
+        sb_request("/rest/v1/user_profiles", "POST", {"id": user_obj["id"], "email": email, "plan": "free"})
+        return jsonify({"ok": True, "user": session["user"], "plan": "free"})
+    return jsonify({"errore": "Controlla la tua email o effettua l'accesso."}), 400
 
 @app.route("/auth/login", methods=["POST"])
 def auth_login():
