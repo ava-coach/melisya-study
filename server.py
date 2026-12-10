@@ -127,9 +127,10 @@ def trascrivi_voce():
             os.remove(temp_path)
 @app.route("/file/<path:filename>")
 def serve_file(filename):
-    if os.path.exists(os.path.join("static", filename)):
-        return send_from_directory("static", filename)
-    return send_from_directory(".", filename)
+    static_dir = os.path.join(app.root_path, "static")
+    if os.path.exists(os.path.join(static_dir, filename)):
+        return send_from_directory(static_dir, filename)
+    return send_from_directory(app.root_path, filename)
 @app.route("/spiega", methods=["POST"])
 def spiega():
     ok, piano, rimasti = check_allowance()
