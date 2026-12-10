@@ -299,6 +299,7 @@
 
     function openAuth() { document.getElementById("authModal").classList.remove("hidden"); }
     function openPlans() { document.getElementById("plansModal").classList.remove("hidden"); }
+    function openModal(id) { document.getElementById(id).classList.remove("hidden"); }
     function closeModal(id) { document.getElementById(id).classList.add("hidden"); }
 
     async function submitAuth(url) {
