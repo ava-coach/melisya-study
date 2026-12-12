@@ -141,48 +141,50 @@
     <div class="modal-card">
         <h3 id="a11yTitle" style="margin-top:0;">♿ Opzioni di Accessibilità</h3>
         <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:14px;">
-            <button type="button" class="btn-primary" style="background:#0f172a;" onclick="document.body.classList.toggle('high-contrast')">🌗 Attiva / Disattiva Alto Contrasto</button>
-            <button type="button" class="btn-primary" style="background:#0f172a;" onclick="document.body.classList.toggle('large-text')">🔍 Attiva / Disattiva Testo Ingrandito</button>
-            <button type="button" class="btn-primary" style="background:#0f172a;" onclick="document.body.classList.toggle('dyslexia-font')">📖 Spaziatura Alta Leggibilità / Dislessia</button>
-            <button type="button" id="brailleBtn" class="btn-primary" style="background:#1d4ed8;" onclick="toggleBraille()">⠿ Modalità Braille: OFF</button>
+            <button type="button" id="btnContrast" class="btn-primary" style="background:#0f172a;" onclick="document.body.classList.toggle('high-contrast')">🌗 Alto Contrasto</button>
+            <button type="button" id="btnLargeTxt" class="btn-primary" style="background:#0f172a;" onclick="document.body.classList.toggle('large-text')">🔍 Testo Ingrandito</button>
+            <button type="button" id="btnDyslexia" class="btn-primary" style="background:#0f172a;" onclick="document.body.classList.toggle('dyslexia-font')">📖 Alta Leggibilità / Dislessia</button>
+            <button type="button" id="brailleBtn" class="btn-primary" style="background:#1d4ed8;" onclick="toggleBraille()">⠿ Braille: OFF</button>
         </div>
-        <p style="font-size:0.84rem; color:#475569;">Scorciatoia tastiera: premi <strong>Ctrl + Spazio</strong> in qualsiasi momento per avviare o fermare il microfono.</p>
-        <button type="button" onclick="closeModal('a11yModal')" style="width:100%; background:none; border:none; color:#64748b; cursor:pointer; font-weight:700;">Chiudi</button>
+        <p id="a11yHint" style="font-size:0.84rem; color:#475569;">Scorciatoia tastiera: premi <strong>Ctrl + Spazio</strong> per avviare o fermare il microfono.</p>
+        <button type="button" class="btn-close-modal" onclick="closeModal('a11yModal')" style="width:100%; background:none; border:none; color:#64748b; cursor:pointer; font-weight:700;">Chiudi</button>
     </div>
 </div>
 
 <div id="faqModal" class="modal-bg hidden" role="dialog" aria-modal="true" aria-labelledby="faqTitle">
     <div class="modal-card" style="max-width:500px; text-align:left;">
         <h3 id="faqTitle" style="margin-top:0;">❓ Domande Frequenti — Melisya Study</h3>
-        <p style="font-size:0.88rem; line-height:1.5;"><strong>1. Posso dialogare con Melisya sugli appunti?</strong><br>Sì! Carica una foto o un PDF (fino a 6 pagine) e continua a fare domande nella chat vocale o scritta finché ogni passaggio non è chiaro.</p>
-        <p style="font-size:0.88rem; line-height:1.5;"><strong>2. Come funziona la voce senza mani?</strong><br>Clicca sul microfono o premi <strong>Ctrl + Spazio</strong> sulla tastiera per parlare con Melisya e ascoltare le sue risposte.</p>
-        <p style="font-size:0.88rem; line-height:1.5;"><strong>3. Vale lo stesso abbonamento di Melisya Lingue?</strong><br>Sì! Con un unico account e piano <strong>Melisya Pro o Family</strong> hai accesso illimitato a entrambe le piattaforme.</p>
-        <button type="button" class="btn-primary" onclick="closeModal('faqModal')">Ho capito</button>
+        <div id="faqBody" style="font-size:0.88rem; line-height:1.5;">
+            <p><strong>1. Posso dialogare con Melisya sugli appunti?</strong><br>Sì! Carica una foto o un PDF (fino a 6 pagine) e continua a fare domande finché ogni passaggio non è chiaro.</p>
+            <p><strong>2. Come funziona la voce senza mani?</strong><br>Clicca sul microfono o premi <strong>Ctrl + Spazio</strong> sulla tastiera per parlare e ascoltare le risposte.</p>
+            <p><strong>3. Vale lo stesso abbonamento di Melisya Lingue?</strong><br>Sì! Con un unico account <strong>Melisya Pro o Family</strong> hai accesso illimitato a entrambe le piattaforme.</p>
+        </div>
+        <button type="button" id="btnFaqOk" class="btn-primary" onclick="closeModal('faqModal')">Ho capito</button>
     </div>
 </div>
 
 <div id="authModal" class="modal-bg hidden" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
     <div class="modal-card">
         <h3 id="authModalTitle" style="margin-top:0;">👤 Account Melisya</h3>
-        <p style="font-size:0.88rem; color:#475569;">Un unico account per <strong>Melisya Lingue</strong> e <strong>Melisya Study</strong>.</p>
+        <p id="authDesc" style="font-size:0.88rem; color:#475569;">Un unico account per <strong>Melisya Lingue</strong> e <strong>Melisya Study</strong>.</p>
         <label for="authEmail">Email</label>
         <input type="email" id="authEmail" placeholder="Email" style="margin-bottom:10px;">
-        <label for="authPass">Password (min. 6 caratteri)</label>
+        <label for="authPass" id="lblAuthPass">Password (min. 6 caratteri)</label>
         <input type="password" id="authPass" placeholder="Password" style="margin-bottom:12px;">
         <div style="display:flex; gap:8px;">
-            <button type="button" class="btn-primary" onclick="submitAuth('/auth/login')">Accedi</button>
-            <button type="button" class="btn-primary" style="background:#0f172a;" onclick="submitAuth('/auth/signup')">Registrati gratis</button>
+            <button type="button" id="btnLogin" class="btn-primary" onclick="submitAuth('/auth/login')">Accedi</button>
+            <button type="button" id="btnSignup" class="btn-primary" style="background:#0f172a;" onclick="submitAuth('/auth/signup')">Registrati gratis</button>
         </div>
-        <button type="button" onclick="closeModal('authModal')" style="margin-top:10px; width:100%; background:none; border:none; color:#64748b; cursor:pointer;">Chiudi</button>
+        <button type="button" class="btn-close-modal" onclick="closeModal('authModal')" style="margin-top:10px; width:100%; background:none; border:none; color:#64748b; cursor:pointer;">Chiudi</button>
     </div>
 </div>
 
 <div id="plansModal" class="modal-bg hidden" role="dialog" aria-modal="true" aria-labelledby="plansModalTitle">
     <div class="modal-card">
         <h3 id="plansModalTitle" style="margin-top:0;">⭐ Passaporto Unico Melisya</h3>
-        <p style="font-size:0.9rem; color:#334155; line-height:1.5;">Attivando <strong>Melisya Pro (7,99 €/mese)</strong> o <strong>Melisya Family (14,99 €/mese, 4 account)</strong> su Melisya.app, sblocchi illimitatamente sia <strong>Melisya Lingue</strong> sia <strong>Melisya Study</strong>.</p>
-        <a href="https://melisya.app" target="_blank" rel="noopener" style="display:block; text-align:center; background:#2563eb; color:white; padding:12px; border-radius:12px; font-weight:700; text-decoration:none; margin-bottom:8px;">Vai ai Piani su Melisya.app</a>
-        <button type="button" onclick="closeModal('plansModal')" style="width:100%; background:none; border:none; color:#64748b; cursor:pointer;">Continua gratis</button>
+        <p id="plansDesc" style="font-size:0.9rem; color:#334155; line-height:1.5;">Attivando <strong>Melisya Pro (7,99 €/mese)</strong> o <strong>Melisya Family (14,99 €/mese, 4 account)</strong> su Melisya.app, sblocchi illimitatamente sia <strong>Melisya Lingue</strong> sia <strong>Melisya Study</strong>.</p>
+        <a id="btnGoPlans" href="https://melisya.app" target="_blank" rel="noopener" style="display:block; text-align:center; background:#2563eb; color:white; padding:12px; border-radius:12px; font-weight:700; text-decoration:none; margin-bottom:8px;">Vai ai Piani su Melisya.app</a>
+        <button type="button" id="btnSkipPlans" onclick="closeModal('plansModal')" style="width:100%; background:none; border:none; color:#64748b; cursor:pointer;">Continua gratis</button>
     </div>
 </div>
 
@@ -307,6 +309,20 @@
         if (livSel && t.optLiv) {
             Array.from(livSel.options).forEach((opt, i) => { if (t.optLiv[i]) opt.text = t.optLiv[i]; });
         }
+                const MODALS_I18N = {
+            Italian: { a11yT: "♿ Opzioni di Accessibilità", c1: "🌗 Alto Contrasto", c2: "🔍 Testo Ingrandito", c3: "📖 Alta Leggibilità / Dislessia", faqT: "❓ Domande Frequenti — Melisya Study", faqOk: "Ho capito", authT: "👤 Account Melisya", authD: "Un unico account per Melisya Lingue e Melisya Study.", passL: "Password (min. 6 caratteri)", login: "Accedi", signup: "Registrati gratis", plansT: "⭐ Passaporto Unico Melisya", plansD: "Attivando Melisya Pro (7,99 €/mese) o Family (14,99 €/mese) su Melisya.app sblocchi illimitatamente entrambe le piattaforme.", goPlans: "Vai ai Piani su Melisya.app", skipPlans: "Continua gratis", close: "Chiudi" },
+            English: { a11yT: "♿ Accessibility Options", c1: "🌗 High Contrast", c2: "🔍 Large Text", c3: "📖 Dyslexia-Friendly Spacing", faqT: "❓ FAQ — Melisya Study", faqOk: "Got it", authT: "👤 Melisya Account", authD: "One account for both Melisya Languages and Melisya Study.", passL: "Password (min. 6 chars)", login: "Sign In", signup: "Sign Up Free", plansT: "⭐ Melisya All-Access Pass", plansD: "Upgrade to Melisya Pro (€7.99/mo) or Family (€14.99/mo) on Melisya.app to unlock unlimited access to both apps.", goPlans: "View Plans on Melisya.app", skipPlans: "Continue for free", close: "Close" },
+            Spanish: { a11yT: "♿ Opciones de Accesibilidad", c1: "🌗 Alto Contraste", c2: "🔍 Texto Grande", c3: "📖 Lectura Fácil / Dislexia", faqT: "❓ Preguntas Frecuentes — Melisya Study", faqOk: "Entendido", authT: "👤 Cuenta Melisya", authD: "Una única cuenta para Melisya Idiomas y Melisya Study.", passL: "Contraseña (mín. 6 caracteres)", login: "Entrar", signup: "Registrarse gratis", plansT: "⭐ Pase Único Melisya", plansD: "Activa Melisya Pro (7,99 €/mes) o Family (14,99 €/mes) en Melisya.app para desbloquear ambas plataformas sin límites.", goPlans: "Ver Planes en Melisya.app", skipPlans: "Continuar gratis", close: "Cerrar" },
+            French: { a11yT: "♿ Options d'Accessibilité", c1: "🌗 Contraste Élevé", c2: "🔍 Texte Agrandi", c3: "📖 Espacement Dyslexie", faqT: "❓ FAQ — Melisya Study", faqOk: "Compris", authT: "👤 Compte Melisya", authD: "Un compte unique pour Melisya Langues et Melisya Study.", passL: "Mot de passe (min. 6 caractères)", login: "Connexion", signup: "Inscription gratuite", plansT: "⭐ Passeport Unique Melisya", plansD: "Activez Melisya Pro (7,99 €/mois) ou Family (14,99 €/mois) sur Melisya.app pour débloquer les deux applications.", goPlans: "Voir les Offres sur Melisya.app", skipPlans: "Continuer gratuitement", close: "Fermer" },
+            German: { a11yT: "♿ Barrierefreiheit", c1: "🌗 Hoher Kontrast", c2: "🔍 Große Schrift", c3: "📖 Legasthenie-Abstand", faqT: "❓ Häufige Fragen — Melisya Study", faqOk: "Verstanden", authT: "👤 Melisya Konto", authD: "Ein Konto für Melisya Sprachen und Melisya Study.", passL: "Passwort (mind. 6 Zeichen)", login: "Anmelden", signup: "Kostenlos registrieren", plansT: "⭐ Melisya Kombi-Pass", plansD: "Mit Melisya Pro (7,99 €/Monat) oder Family (14,99 €/Monat) auf Melisya.app nutzt du beide Apps unbegrenzt.", goPlans: "Pläne auf Melisya.app ansehen", skipPlans: "Kostenlos fortfahren", close: "Schließen" },
+            Portuguese: { a11yT: "♿ Opções de Acessibilidade", c1: "🌗 Alto Contraste", c2: "🔍 Texto Ampliado", c3: "📖 Leitura Fácil / Dislexia", faqT: "❓ Perguntas Frequentes — Melisya Study", faqOk: "Entendi", authT: "👤 Conta Melisya", authD: "Uma única conta para Melisya Idiomas e Melisya Study.", passL: "Senha (mín. 6 caracteres)", login: "Entrar", signup: "Cadastrar grátis", plansT: "⭐ Passe Único Melisya", plansD: "Ative o Melisya Pro (7,99 €/mês) ou Family (14,99 €/mês) em Melisya.app para liberar acesso ilimitado aos dois apps.", goPlans: "Ver Planos em Melisya.app", skipPlans: "Continuar grátis", close: "Fechar" }
+        };
+        const m = MODALS_I18N[lang] || MODALS_I18N.English;
+        setTxt("a11yTitle", m.a11yT); setTxt("btnContrast", m.c1); setTxt("btnLargeTxt", m.c2); setTxt("btnDyslexia", m.c3);
+        setTxt("faqTitle", m.faqT); setTxt("btnFaqOk", m.faqOk);
+        setTxt("authModalTitle", m.authT); setTxt("authDesc", m.authD); setTxt("lblAuthPass", m.passL); setTxt("btnLogin", m.login); setTxt("btnSignup", m.signup);
+        setTxt("plansModalTitle", m.plansT); setTxt("plansDesc", m.plansD); setTxt("btnGoPlans", m.goPlans); setTxt("btnSkipPlans", m.skipPlans);
+        document.querySelectorAll(".btn-close-modal").forEach(b => b.innerText = m.close);
     }
 
 
