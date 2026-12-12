@@ -56,14 +56,16 @@
     </div>
     <div class="top-controls">
         <label for="studyLang" class="sr-only">Lingua di studio</label>
-        <select id="studyLang" onchange="updateLangUI()">
+        <select id="studyLang" onchange="handleLangChange()">
             <option value="Italian">🇮🇹 Italiano</option>
             <option value="English">🇬🇧 English</option>
             <option value="Spanish">🇪🇸 Español</option>
             <option value="French">🇫🇷 Français</option>
             <option value="German">🇩🇪 Deutsch</option>
             <option value="Portuguese">🇵🇹 Português</option>
+            <option value="Altro">🌐 Altro / Other...</option>
         </select>
+        <input type="text" id="customStudyLang" placeholder="Scrivi la tua lingua (es. Arabic, Japanese, Romanian...)" class="hidden" style="width:190px; padding:6px 10px; border-radius:999px; font-size:0.82rem;">
         <button type="button" onclick="openModal('a11yModal')">♿ Accessibilità</button>
         <span id="quotaTag" onclick="openModal('plansModal')" style="cursor:pointer; font-size:0.83rem; font-weight:700;">⏳ Free: 4/4</span>
         <button type="button" id="authBtn" onclick="openModal('authModal')">👤 Accedi / Registrati</button>
@@ -208,7 +210,17 @@
         German: { sub: "Sprich mit Melisya, lade Notizen/PDFs hoch und übe für Prüfungen", mat: "📚 Fach", liv: "🎯 Lernniveau", mod: "🧠 Lernmodus", mic: "🎙️ Sprechen (Strg+Leertaste)", file: "📸 Foto/PDF anhängen:", ask: "🚀 Senden" },
         Portuguese: { sub: "Converse com Melisya, envie notas/PDFs e prepare provas orais", mat: "📚 Matéria", liv: "🎯 Nível de estudo", mod: "🧠 Modo de estudo", mic: "🎙️ Falar (Ctrl+Espaço)", file: "📸 Anexar Foto/PDF:", ask: "🚀 Enviar" }
     };
-
+    function handleLangChange() {
+        const sel = document.getElementById("studyLang");
+        const custom = document.getElementById("customStudyLang");
+        if (sel.value === "Altro") {
+            custom.classList.remove("hidden");
+            custom.focus();
+        } else {
+            custom.classList.add("hidden");
+        }
+        updateLangUI();
+    }
     function detectBrowserLang() {
         const nav = (navigator.language || "it").slice(0, 2).toLowerCase();
         const map = { it: "Italian", en: "English", es: "Spanish", fr: "French", de: "German", pt: "Portuguese" };
@@ -389,7 +401,9 @@
         tutorStatus.innerText = "⏳ Melisya sta ragionando...";
 
         const fd = new FormData();
-        fd.append("lingua_studio", document.getElementById("studyLang").value);
+        const selLang = document.getElementById("studyLang").value;
+        const customLang = (document.getElementById("customStudyLang").value || "").trim();
+        fd.append("lingua_studio", (selLang === "Altro" && customLang) ? customLang : (selLang === "Altro" ? "English" : selLang));
         fd.append("materia", document.getElementById("materia").value);
         fd.append("livello", document.getElementById("livello").value);
         fd.append("modalita", document.getElementById("modalita").value);
