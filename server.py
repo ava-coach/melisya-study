@@ -277,7 +277,7 @@ def study_manifest():
         ]
 
     })
-    @app.route("/traduci_ui", methods=["POST"])
+@app.route("/traduci_ui", methods=["POST"])
 def traduci_ui():
     data = request.get_json(silent=True) or {}
     lingua = (data.get("lingua") or "").strip()
