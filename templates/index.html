@@ -4,45 +4,43 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Melisya Study — Personal AI Tutor</title>
-    <link rel="icon" type="image/png" sizes="32x32" href="/file/melisya_chiusa.png?v=4">
-    <link rel="apple-touch-icon" href="/file/melisya_chiusa.png?v=4">
+    <link rel="icon" type="image/png" href="/file/melisya_chiusa.png">
     <style>
         * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-        body { margin: 0; background: #f8fafc; color: #0f172a; transition: all 0.2s; }
+        body { margin: 0; background: #f8fafc; color: #0f172a; transition: background 0.2s, color 0.2s; }
         body.high-contrast { background: #000 !important; color: #fff !important; }
-        body.high-contrast .card, body.high-contrast .chat-area, body.high-contrast .modal-card { background: #111 !important; color: #fff !important; border-color: #facc15 !important; }
+        body.high-contrast .card, body.high-contrast .modal-card, body.high-contrast .chat-box { background: #111 !important; color: #fff !important; border-color: #facc15 !important; }
         body.large-text { font-size: 118%; }
-        body.dyslexia-font * { letter-spacing: 0.05em !important; word-spacing: 0.12em !important; line-height: 1.8 !important; }
+        body.dyslexia-font * { letter-spacing: 0.05em !important; word-spacing: 0.12em !important; line-height: 1.75 !important; }
         header { background: linear-gradient(135deg, #1d4ed8, #4f46e5); color: white; padding: 14px 22px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
         header h1 { margin: 0; font-size: 1.25rem; }
         .top-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
         .top-controls select, .top-controls button, .top-controls a { background: rgba(255,255,255,0.18); color: white; border: 1px solid rgba(255,255,255,0.35); padding: 6px 12px; border-radius: 999px; text-decoration: none; font-size: 0.83rem; font-weight: 600; cursor: pointer; }
         .top-controls select option { color: #0f172a; background: white; }
-        .workspace { max-width: 1120px; margin: 18px auto; padding: 0 16px; display: grid; grid-template-columns: 300px 1fr; gap: 18px; align-items: start; }
+        .workspace { max-width: 1060px; margin: 18px auto; padding: 0 16px; display: grid; grid-template-columns: 300px 1fr; gap: 18px; }
         @media (max-width: 820px) { .workspace { grid-template-columns: 1fr; } }
         .card { background: white; border-radius: 16px; padding: 18px; box-shadow: 0 4px 18px rgba(15,23,42,0.06); border: 1px solid #e2e8f0; }
         .tutor-stage { text-align: center; }
-        .tutor-ring { width: 155px; height: 155px; margin: 0 auto 12px; border-radius: 50%; overflow: hidden; border: 4px solid #3b82f6; box-shadow: 0 8px 24px rgba(37,99,235,0.22); background: #eff6ff; }
-        .tutor-ring img, .tutor-ring video { width: 100%; height: 100%; object-fit: cover; object-position: 55% 15%; transform: scale(1.15); transform-origin: 38% 18%; }
-        label { display: block; font-size: 0.82rem; font-weight: 700; color: #334155; margin: 10px 0 4px; text-align: left; }
-        select, input[type="email"], input[type="password"], textarea { width: 100%; padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 0.93rem; }
-        .chat-box { height: 340px; overflow-y: auto; background: #f1f5f9; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; border: 1px solid #e2e8f0; }
-        .msg { max-width: 86%; padding: 11px 14px; border-radius: 14px; line-height: 1.55; font-size: 0.95rem; white-space: pre-wrap; }
+        .tutor-ring { width: 116px; height: 116px; margin: 0 auto 10px; border-radius: 50%; overflow: hidden; border: 4px solid #3b82f6; background: #eff6ff; }
+        .tutor-ring img, .tutor-ring video { width: 100%; height: 100%; object-fit: cover; object-position: 55% 15%; transform: scale(1.15); }
+        label { display: block; text-align: left; font-size: 0.82rem; font-weight: 700; color: #334155; margin: 10px 0 4px; }
+        select, input[type="text"], input[type="email"], input[type="password"], textarea { width: 100%; padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 0.92rem; }
+        .chat-box { height: 390px; overflow-y: auto; padding: 14px; background: #f1f5f9; border-radius: 12px; display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
+        .msg { max-width: 85%; padding: 11px 14px; border-radius: 14px; line-height: 1.55; font-size: 0.95rem; white-space: pre-wrap; }
         .msg.user { align-self: flex-end; background: #2563eb; color: white; border-bottom-right-radius: 4px; }
-        .msg.tutor { align-self: flex-start; background: white; color: #0f172a; border: 1px solid #cbd5e1; border-bottom-left-radius: 4px; }
+        .msg.melisya { align-self: flex-start; background: white; color: #0f172a; border: 1px solid #e2e8f0; border-bottom-left-radius: 4px; }
         .quiz-item { background: #fefce8; border: 1px solid #fde047; padding: 10px; border-radius: 10px; margin-top: 8px; }
         .quiz-opt { display: block; width: 100%; text-align: left; margin-top: 5px; padding: 7px 10px; border-radius: 8px; border: 1px solid #cbd5e1; background: white; cursor: pointer; }
-        .input-bar { display: flex; flex-direction: column; gap: 8px; }
-        .tools-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 0.85rem; }
-        .btn-mic { background: #0f172a; color: white; border: none; padding: 9px 14px; border-radius: 10px; font-weight: 600; cursor: pointer; }
-        .btn-primary { background: #2563eb; color: white; border: none; padding: 11px 18px; border-radius: 11px; font-weight: 700; font-size: 0.96rem; cursor: pointer; }
-        .btn-primary:disabled { opacity: 0.6; }
+        .tools-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
+        .btn-mic { background: #0f172a; color: white; border: none; padding: 9px 13px; border-radius: 10px; font-weight: 600; cursor: pointer; font-size: 0.86rem; }
+        .btn-primary { background: #2563eb; color: white; border: none; padding: 10px 18px; border-radius: 10px; font-weight: 700; font-size: 0.94rem; cursor: pointer; }
+        .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
         .hidden { display: none !important; }
         .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
         .modal-bg { position: fixed; inset: 0; background: rgba(15,23,42,0.55); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
         .modal-card { background: white; border-radius: 16px; padding: 22px; max-width: 440px; width: 100%; }
         footer { text-align: center; padding: 16px; font-size: 0.85rem; color: #64748b; }
-        footer a, footer button { color: #2563eb; background: none; border: none; font-weight: 600; cursor: pointer; text-decoration: underline; margin: 0 6px; }
+        footer button { color: #2563eb; background: none; border: none; font-weight: 600; cursor: pointer; text-decoration: underline; margin: 0 6px; }
         *:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
     </style>
 </head>
@@ -55,7 +53,7 @@
         <small id="uiSub" style="opacity:0.92;">Dialoga con Melisya, carica appunti/PDF e preparati alle interrogazioni</small>
     </div>
     <div class="top-controls">
-        <label for="studyLang" class="sr-only">Lingua di studio</label>
+        <label for="studyLang" class="sr-only">Language</label>
         <select id="studyLang" onchange="handleLangChange()">
             <option value="Italian">🇮🇹 Italiano</option>
             <option value="English">🇬🇧 English</option>
@@ -65,40 +63,40 @@
             <option value="Portuguese">🇵🇹 Português</option>
             <option value="Altro">🌐 Altro / Other...</option>
         </select>
-        <input type="text" id="customStudyLang" placeholder="Scrivi la tua lingua (es. Arabic, Japanese, Romanian...)" class="hidden" style="width:190px; padding:6px 10px; border-radius:999px; font-size:0.82rem;">
-        <button type="button" onclick="openModal('a11yModal')">♿ Accessibilità</button>
+        <input type="text" id="customStudyLang" placeholder="Language (e.g. Arabic, Japanese...)" class="hidden" style="width:185px; padding:6px 10px; border-radius:999px; font-size:0.82rem;">
+        <button type="button" id="btnA11y" onclick="openModal('a11yModal')">♿ Accessibilità</button>
         <span id="quotaTag" onclick="openModal('plansModal')" style="cursor:pointer; font-size:0.83rem; font-weight:700;">⏳ Free: 4/4</span>
         <button type="button" id="authBtn" onclick="openModal('authModal')">👤 Accedi / Registrati</button>
-        <a href="https://melisya.app" target="_blank" rel="noopener">🗣️ Melisya Lingue</a>
+        <a id="linkLangs" href="https://melisya.app" target="_blank" rel="noopener">🗣️ Melisya Lingue</a>
     </div>
 </header>
 
 <main class="workspace">
-    <aside class="card tutor-stage" aria-label="Impostazioni Tutor">
+    <aside class="card tutor-stage" aria-label="Tutor Settings">
         <div class="tutor-ring">
-           <img id="studyIdle" src="/file/melisya_chiusa.png" alt="Melisya AI Tutor">
-           <video id="studyTalking" src="/file/melisya_parla.mp4" loop muted playsinline class="hidden"></video>
+            <img id="studyIdle" src="/file/melisya_chiusa.png" alt="Melisya AI Tutor">
+            <video id="studyTalking" src="/file/melisya_parla.mp4" loop muted playsinline class="hidden"></video>
         </div>
         <div id="tutorStatus" style="font-size:0.86rem; font-weight:700; color:#2563eb; margin-bottom:10px;">Pronta ad aiutarti nello studio</div>
 
         <label for="materia" id="lblMateria">📚 Materia</label>
         <select id="materia">
-            <option value="Matematica e Geometria">📐 Matematica / Mathematics</option>
-            <option value="Fisica e Chimica">⚗️ Fisica e Chimica / Science</option>
-            <option value="Storia e Filosofia">🏛️ Storia e Filosofia / History</option>
-            <option value="Letteratura">📖 Letteratura / Literature</option>
-            <option value="Diritto ed Economia">⚖️ Diritto ed Economia / Law &amp; Econ</option>
-            <option value="Biologia e Medicina">🧬 Biologia / Biology</option>
-            <option value="Informatica">💻 Informatica / Computer Science</option>
-            <option value="Altra materia">✨ Altra materia / Other</option>
+            <option value="Matematica e Geometria">📐 Matematica e Geometria</option>
+            <option value="Fisica e Chimica">⚗️ Fisica e Chimica</option>
+            <option value="Storia e Filosofia">🏛️ Storia e Filosofia</option>
+            <option value="Letteratura">📖 Letteratura</option>
+            <option value="Diritto ed Economia">⚖️ Diritto ed Economia</option>
+            <option value="Biologia e Medicina">🧬 Biologia e Medicina</option>
+            <option value="Informatica">💻 Informatica</option>
+            <option value="Altra materia">✨ Altra materia</option>
         </select>
 
         <label for="livello" id="lblLivello">🎯 Livello di studio</label>
         <select id="livello">
-            <option value="Scuola Media / Middle School">Scuola Media / Middle School</option>
-            <option value="Scuola Superiore / High School" selected>Scuola Superiore / High School</option>
-            <option value="Università / University">Università / University</option>
-            <option value="Concorsi ed Esami Professionali">Concorsi / Professional Exams</option>
+            <option value="Scuola Media">Scuola Media</option>
+            <option value="Scuola Superiore" selected>Scuola Superiore</option>
+            <option value="Università">Università</option>
+            <option value="Concorsi ed Esami">Concorsi ed Esami</option>
         </select>
 
         <label for="modalita" id="lblModalita">🧠 Modalità didattica</label>
@@ -108,33 +106,33 @@
             <option value="interrogazione">🎙️ Interrogazione orale simulata</option>
         </select>
 
-        <button type="button" onclick="downloadChatNotes()" style="margin-top:14px; width:100%; background:#f1f5f9; border:1px solid #cbd5e1; padding:8px; border-radius:10px; font-weight:600; cursor:pointer;">💾 Scarica appunti chat (.txt)</button>
+        <button type="button" id="btnDownload" onclick="downloadChatNotes()" style="margin-top:14px; width:100%; background:#f1f5f9; border:1px solid #cbd5e1; padding:8px; border-radius:10px; font-weight:600; cursor:pointer;">💾 Scarica appunti chat (.txt)</button>
     </aside>
 
-    <section class="card" aria-label="Dialogo con Melisya">
+    <section class="card" aria-label="Chat">
         <div id="chatBox" class="chat-box" aria-live="polite">
             <div id="welcomeMsg" class="msg melisya">Ciao! Sono Melisya Study. Scegli la materia, allega una foto o un PDF se vuoi, e scrivimi o dettami cosa vuoi studiare oggi!</div>
         </div>
-        <div class="input-bar">
-            <label for="domanda" id="lblDomanda" class="sr-only">Scrivi o detta a Melisya</label>
+        <div>
+            <label for="domanda" class="sr-only">Message</label>
             <textarea id="domanda" rows="2" placeholder="Scrivi qui (es. 'Non ho capito questo passaggio', 'Interrogami su questo PDF'...)"></textarea>
-
             <div class="tools-row">
                 <button type="button" id="micBtn" class="btn-mic" onclick="toggleVoiceDictation()">🎙️ Parla (Ctrl+Spazio)</button>
-                <label for="fileInput" id="lblFile" style="margin:0; cursor:pointer;">📸 Allega Foto/PDF:</label>
-                <input type="file" id="fileInput" accept=".png,.jpg,.jpeg,.webp,.pdf" style="width:auto;">
+                <button type="button" id="lblFile" onclick="document.getElementById('fileInput').click()" style="background:#e2e8f0; border:1px solid #cbd5e1; padding:8px 12px; border-radius:10px; font-weight:600; cursor:pointer; font-size:0.86rem;">📸 Allega Foto/PDF</button>
+                <span id="fileNameTag" style="font-size:0.8rem; color:#475569;"></span>
+                <input type="file" id="fileInput" accept=".png,.jpg,.jpeg,.webp,.pdf" class="hidden" onchange="document.getElementById('fileNameTag').innerText = this.files[0] ? '📎 ' + this.files[0].name : ''">
                 <button type="button" id="askBtn" class="btn-primary" style="margin-left:auto;" onclick="chiediAMelisya()">🚀 Invia</button>
             </div>
         </div>
-                <audio id="studyAudio" class="hidden"></audio>
+        <audio id="studyAudio" class="hidden"></audio>
     </section>
 </main>
 
 <footer>
     <strong>Melisya Study</strong> — Ecosistema Melisya AI
-    <button type="button" onclick="openModal('faqModal')">❓ Come funziona / FAQ</button>
-    <button type="button" onclick="installStudyApp()">📲 Installa App</button>
-    <button type="button" onclick="openModal('plansModal')">⭐ Piani Pro &amp; Family</button>
+    <button type="button" id="btnFaq" onclick="openModal('faqModal')">❓ Come funziona / FAQ</button>
+    <button type="button" id="btnInstall" onclick="installStudyApp()">📲 Installa App</button>
+    <button type="button" id="btnPlans" onclick="openModal('plansModal')">⭐ Piani Pro &amp; Family</button>
 </footer>
 
 <div id="a11yModal" class="modal-bg hidden" role="dialog" aria-modal="true" aria-labelledby="a11yTitle">
@@ -146,7 +144,7 @@
             <button type="button" id="btnDyslexia" class="btn-primary" style="background:#0f172a;" onclick="document.body.classList.toggle('dyslexia-font')">📖 Alta Leggibilità / Dislessia</button>
             <button type="button" id="brailleBtn" class="btn-primary" style="background:#1d4ed8;" onclick="toggleBraille()">⠿ Braille: OFF</button>
         </div>
-        <p id="a11yHint" style="font-size:0.84rem; color:#475569;">Scorciatoia tastiera: premi <strong>Ctrl + Spazio</strong> per avviare o fermare il microfono.</p>
+        <p id="a11yHint" style="font-size:0.84rem; color:#475569;">Scorciatoia tastiera: premi Ctrl + Spazio per avviare o fermare il microfono.</p>
         <button type="button" class="btn-close-modal" onclick="closeModal('a11yModal')" style="width:100%; background:none; border:none; color:#64748b; cursor:pointer; font-weight:700;">Chiudi</button>
     </div>
 </div>
@@ -154,19 +152,15 @@
 <div id="faqModal" class="modal-bg hidden" role="dialog" aria-modal="true" aria-labelledby="faqTitle">
     <div class="modal-card" style="max-width:500px; text-align:left;">
         <h3 id="faqTitle" style="margin-top:0;">❓ Domande Frequenti — Melisya Study</h3>
-        <div id="faqBody" style="font-size:0.88rem; line-height:1.5;">
-            <p><strong>1. Posso dialogare con Melisya sugli appunti?</strong><br>Sì! Carica una foto o un PDF (fino a 6 pagine) e continua a fare domande finché ogni passaggio non è chiaro.</p>
-            <p><strong>2. Come funziona la voce senza mani?</strong><br>Clicca sul microfono o premi <strong>Ctrl + Spazio</strong> sulla tastiera per parlare e ascoltare le risposte.</p>
-            <p><strong>3. Vale lo stesso abbonamento di Melisya Lingue?</strong><br>Sì! Con un unico account <strong>Melisya Pro o Family</strong> hai accesso illimitato a entrambe le piattaforme.</p>
-        </div>
-        <button type="button" id="btnFaqOk" class="btn-primary" onclick="closeModal('faqModal')">Ho capito</button>
+        <div id="faqBody" style="font-size:0.88rem; line-height:1.5;"></div>
+        <button type="button" id="btnFaqOk" class="btn-primary" style="margin-top:12px;" onclick="closeModal('faqModal')">Ho capito</button>
     </div>
 </div>
 
 <div id="authModal" class="modal-bg hidden" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
     <div class="modal-card">
         <h3 id="authModalTitle" style="margin-top:0;">👤 Account Melisya</h3>
-        <p id="authDesc" style="font-size:0.88rem; color:#475569;">Un unico account per <strong>Melisya Lingue</strong> e <strong>Melisya Study</strong>.</p>
+        <p id="authDesc" style="font-size:0.88rem; color:#475569;">Un unico account per Melisya Lingue e Melisya Study.</p>
         <label for="authEmail">Email</label>
         <input type="email" id="authEmail" placeholder="Email" style="margin-bottom:10px;">
         <label for="authPass" id="lblAuthPass">Password (min. 6 caratteri)</label>
@@ -182,12 +176,11 @@
 <div id="plansModal" class="modal-bg hidden" role="dialog" aria-modal="true" aria-labelledby="plansModalTitle">
     <div class="modal-card">
         <h3 id="plansModalTitle" style="margin-top:0;">⭐ Passaporto Unico Melisya</h3>
-        <p id="plansDesc" style="font-size:0.9rem; color:#334155; line-height:1.5;">Attivando <strong>Melisya Pro (7,99 €/mese)</strong> o <strong>Melisya Family (14,99 €/mese, 4 account)</strong> su Melisya.app, sblocchi illimitatamente sia <strong>Melisya Lingue</strong> sia <strong>Melisya Study</strong>.</p>
+        <p id="plansDesc" style="font-size:0.9rem; color:#334155; line-height:1.5;">Attivando Melisya Pro (7,99 €/mese) o Family (14,99 €/mese) su Melisya.app sblocchi illimitatamente entrambe le piattaforme.</p>
         <a id="btnGoPlans" href="https://melisya.app" target="_blank" rel="noopener" style="display:block; text-align:center; background:#2563eb; color:white; padding:12px; border-radius:12px; font-weight:700; text-decoration:none; margin-bottom:8px;">Vai ai Piani su Melisya.app</a>
         <button type="button" id="btnSkipPlans" onclick="closeModal('plansModal')" style="width:100%; background:none; border:none; color:#64748b; cursor:pointer;">Continua gratis</button>
     </div>
 </div>
-
 <script>
     let brailleMode = false;
     let isDictating = false;
@@ -197,191 +190,281 @@
     window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredStudyPrompt = e; });
     function installStudyApp() {
         if (deferredStudyPrompt) { deferredStudyPrompt.prompt(); deferredStudyPrompt = null; }
-        else alert("Per installare Melisya Study: su Chrome/Edge clicca sull'icona Installa nella barra in alto; su smartphone tocca Condividi -> Aggiungi a schermata Home.");
+        else alert("Chrome/Edge: clicca Installa nella barra in alto. Smartphone: Condividi -> Aggiungi a schermata Home.");
     }
 
     function openModal(id) { document.getElementById(id).classList.remove("hidden"); }
     function closeModal(id) { document.getElementById(id).classList.add("hidden"); }
 
-        const UI_TEXT = {
+    const I18N = {
         Italian: {
             sub: "Dialoga con Melisya, carica appunti/PDF e preparati alle interrogazioni",
+            status: "Pronta ad aiutarti nello studio",
             welcome: "Ciao! Sono Melisya Study. Scegli la materia, allega una foto o un PDF se vuoi, e scrivimi o dettami cosa vuoi studiare oggi!",
             mat: "📚 Materia", liv: "🎯 Livello di studio", mod: "🧠 Modalità didattica",
-            mic: "🎙️ Parla (Ctrl+Spazio)", file: "📸 Allega Foto/PDF:", ask: "🚀 Invia",
-            placeholder: "Scrivi qui la tua domanda o risposta...",
-            optMod: ["💡 Spiegazione passo-passo", "🗺️ Mappa concettuale", "🎙️ Interrogazione orale simulata"],
-            optLiv: ["Scuola Media", "Scuola Superiore", "Università", "Concorsi ed Esami"]
+            mic: "🎙️ Parla (Ctrl+Spazio)", file: "📸 Allega Foto/PDF", ask: "🚀 Invia",
+            download: "💾 Scarica appunti chat (.txt)",
+            a11y: "♿ Accessibilità", auth: "👤 Accedi / Registrati", langs: "🗣️ Melisya Lingue",
+            faq: "❓ Come funziona / FAQ", install: "📲 Installa App", plans: "⭐ Piani Pro & Family",
+            placeholder: "Scrivi qui (es. 'Non ho capito questo passaggio', 'Interrogami su questo PDF'...)",
+            optMat: ["📐 Matematica e Geometria", "⚗️ Fisica e Chimica", "🏛️ Storia e Filosofia", "📖 Letteratura", "⚖️ Diritto ed Economia", "🧬 Biologia e Medicina", "💻 Informatica", "✨ Altra materia"],
+            optLiv: ["Scuola Media", "Scuola Superiore", "Università", "Concorsi ed Esami"],
+            optMod: ["💡 Spiegazione & Dialogo", "🗺️ Mappa concettuale", "🎙️ Interrogazione orale simulata"],
+            a11yT: "♿ Opzioni di Accessibilità", c1: "🌗 Alto Contrasto", c2: "🔍 Testo Ingrandito", c3: "📖 Alta Leggibilità / Dislessia",
+            a11yH: "Scorciatoia tastiera: premi Ctrl + Spazio per avviare o fermare il microfono.",
+            faqT: "❓ Domande Frequenti — Melisya Study", faqOk: "Ho capito",
+            faqB: "<p><strong>1. Posso dialogare sugli appunti?</strong><br>Sì! Carica una foto o un PDF (fino a 6 pagine) e fai domande finché tutto è chiaro.</p><p><strong>2. Come funziona la voce senza mani?</strong><br>Premi il microfono o Ctrl + Spazio per parlare e ascoltare le risposte.</p><p><strong>3. Vale lo stesso abbonamento di Melisya Lingue?</strong><br>Sì! Un unico piano Melisya Pro o Family vale per entrambe le piattaforme.</p>",
+            authT: "👤 Account Melisya", authD: "Un unico account per Melisya Lingue e Melisya Study.", passL: "Password (min. 6 caratteri)", login: "Accedi", signup: "Registrati gratis",
+            plansT: "⭐ Passaporto Unico Melisya", plansD: "Attivando Melisya Pro (7,99 €/mese) o Family (14,99 €/mese) su Melisya.app sblocchi illimitatamente entrambe le piattaforme.", goPlans: "Vai ai Piani su Melisya.app", skipPlans: "Continua gratis", close: "Chiudi"
         },
         English: {
             sub: "Chat with Melisya, upload notes/PDFs, and prep for oral exams",
+            status: "Ready to help you study",
             welcome: "Hi! I'm Melisya Study. Choose your subject, attach a photo or PDF if you'd like, and type or dictate what you want to study today!",
             mat: "📚 Subject", liv: "🎯 Study Level", mod: "🧠 Learning Mode",
-            mic: "🎙️ Speak (Ctrl+Space)", file: "📸 Attach Photo/PDF:", ask: "🚀 Send",
-            placeholder: "Type your question or answer here...",
-            optMod: ["💡 Step-by-step explanation", "🗺️ Concept map", "🎙️ Simulated oral exam"],
-            optLiv: ["Middle School", "High School", "University", "Professional Exams"]
+            mic: "🎙️ Speak (Ctrl+Space)", file: "📸 Attach Photo/PDF", ask: "🚀 Send",
+            download: "💾 Download chat notes (.txt)",
+            a11y: "♿ Accessibility", auth: "👤 Sign In / Register", langs: "🗣️ Melisya Languages",
+            faq: "❓ How it works / FAQ", install: "📲 Install App", plans: "⭐ Pro & Family Plans",
+            placeholder: "Type here (e.g. 'Explain this step', 'Quiz me on this PDF'...)",
+            optMat: ["📐 Mathematics & Geometry", "⚗️ Physics & Chemistry", "🏛️ History & Philosophy", "📖 Literature", "⚖️ Law & Economics", "🧬 Biology & Medicine", "💻 Computer Science", "✨ Other subject"],
+            optLiv: ["Middle School", "High School", "University", "Professional Exams"],
+            optMod: ["💡 Explanation & Dialogue", "🗺️ Concept Map", "🎙️ Simulated Oral Exam"],
+            a11yT: "♿ Accessibility Options", c1: "🌗 High Contrast", c2: "🔍 Large Text", c3: "📖 Dyslexia-Friendly Spacing",
+            a11yH: "Keyboard shortcut: press Ctrl + Space anytime to start or stop the microphone.",
+            faqT: "❓ FAQ — Melisya Study", faqOk: "Got it",
+            faqB: "<p><strong>1. Can I chat about my notes?</strong><br>Yes! Upload a photo or PDF (up to 6 pages) and keep asking questions until every step is clear.</p><p><strong>2. How does hands-free voice work?</strong><br>Click the mic or press Ctrl + Space to speak and listen to explanations.</p><p><strong>3. Does my Melisya Languages subscription work here?</strong><br>Yes! One Melisya Pro or Family plan unlocks both apps.</p>",
+            authT: "👤 Melisya Account", authD: "One account for both Melisya Languages and Melisya Study.", passL: "Password (min. 6 chars)", login: "Sign In", signup: "Sign Up Free",
+            plansT: "⭐ Melisya All-Access Pass", plansD: "Upgrade to Melisya Pro (€7.99/mo) or Family (€14.99/mo) on Melisya.app to unlock unlimited access to both apps.", goPlans: "View Plans on Melisya.app", skipPlans: "Continue for free", close: "Close"
         },
         Spanish: {
             sub: "Conversa con Melisya, sube apuntes/PDF y prepara exámenes",
+            status: "Lista para ayudarte a estudiar",
             welcome: "¡Hola! Soy Melisya Study. Elige la asignatura, adjunta una foto o PDF si quieres, y escribe o dicta qué quieres estudiar hoy.",
             mat: "📚 Asignatura", liv: "🎯 Nivel de estudio", mod: "🧠 Modo didáctico",
-            mic: "🎙️ Hablar (Ctrl+Espacio)", file: "📸 Adjuntar Foto/PDF:", ask: "🚀 Enviar",
-            placeholder: "Escribe aquí tu pregunta o respuesta...",
-            optMod: ["💡 Explicación paso a paso", "🗺️ Mapa conceptual", "🎙️ Examen oral simulado"],
-            optLiv: ["Secundaria", "Bachillerato", "Universidad", "Oposiciones y Exámenes"]
+            mic: "🎙️ Hablar (Ctrl+Espacio)", file: "📸 Adjuntar Foto/PDF", ask: "🚀 Enviar",
+            download: "💾 Descargar apuntes (.txt)",
+            a11y: "♿ Accesibilidad", auth: "👤 Entrar / Registrarse", langs: "🗣️ Melisya Idiomas",
+            faq: "❓ Cómo funciona / FAQ", install: "📲 Instalar App", plans: "⭐ Planes Pro y Family",
+            placeholder: "Escribe aquí (ej. 'No entendí este paso', 'Examíname sobre este PDF'...)",
+            optMat: ["📐 Matemáticas y Geometría", "⚗️ Física y Química", "🏛️ Historia y Filosofía", "📖 Literatura", "⚖️ Derecho y Economía", "🧬 Biología y Medicina", "💻 Informática", "✨ Otra asignatura"],
+            optLiv: ["Secundaria", "Bachillerato", "Universidad", "Oposiciones y Exámenes"],
+            optMod: ["💡 Explicación y Diálogo", "🗺️ Mapa conceptual", "🎙️ Examen oral simulado"],
+            a11yT: "♿ Opciones de Accesibilidad", c1: "🌗 Alto Contraste", c2: "🔍 Texto Grande", c3: "📖 Lectura Fácil / Dislexia",
+            a11yH: "Atajo de teclado: pulsa Ctrl + Espacio para activar o detener el micrófono.",
+            faqT: "❓ Preguntas Frecuentes — Melisya Study", faqOk: "Entendido",
+            faqB: "<p><strong>1. ¿Puedo conversar sobre mis apuntes?</strong><br>¡Sí! Sube una foto o PDF (hasta 6 páginas) y pregunta hasta entenderlo todo.</p><p><strong>2. ¿Cómo funciona la voz?</strong><br>Pulsa el micrófono o Ctrl + Espacio para hablar y escuchar.</p><p><strong>3. ¿Sirve la misma suscripción de Melisya Idiomas?</strong><br>¡Sí! Una sola cuenta Pro o Family desbloquea ambas plataformas.</p>",
+            authT: "👤 Cuenta Melisya", authD: "Una única cuenta para Melisya Idiomas y Melisya Study.", passL: "Contraseña (mín. 6 caracteres)", login: "Entrar", signup: "Registrarse gratis",
+            plansT: "⭐ Pase Único Melisya", plansD: "Activa Melisya Pro (7,99 €/mes) o Family (14,99 €/mes) en Melisya.app para desbloquear ambas plataformas.", goPlans: "Ver Planes en Melisya.app", skipPlans: "Continuar gratis", close: "Cerrar"
         },
         French: {
             sub: "Discutez avec Melisya, importez vos cours/PDF et préparez vos oraux",
+            status: "Prête à vous aider à étudier",
             welcome: "Bonjour ! Je suis Melisya Study. Choisissez votre matière, joignez une photo ou un PDF si vous le souhaitez, et écrivez ou dictez votre sujet.",
             mat: "📚 Matière", liv: "🎯 Niveau d'études", mod: "🧠 Mode d'apprentissage",
-            mic: "🎙️ Parler (Ctrl+Espace)", file: "📸 Joindre Photo/PDF :", ask: "🚀 Envoyer",
-            placeholder: "Écrivez votre question ou réponse ici...",
-            optMod: ["💡 Explication étape par étape", "🗺️ Carte mentale", "🎙️ Examen oral simulé"],
-            optLiv: ["Collège", "Lycée", "Université", "Concours et Examens"]
+            mic: "🎙️ Parler (Ctrl+Espace)", file: "📸 Joindre Photo/PDF", ask: "🚀 Envoyer",
+            download: "💾 Télécharger les notes (.txt)",
+            a11y: "♿ Accessibilité", auth: "👤 Connexion / Inscription", langs: "🗣️ Melisya Langues",
+            faq: "❓ Comment ça marche / FAQ", install: "📲 Installer l'App", plans: "⭐ Offres Pro & Family",
+            placeholder: "Écrivez ici (ex. 'Explique cette étape', 'Interroge-moi sur ce PDF'...)",
+            optMat: ["📐 Mathématiques et Géométrie", "⚗️ Physique et Chimie", "🏛️ Histoire et Philosophie", "📖 Littérature", "⚖️ Droit et Économie", "🧬 Biologie et Médecine", "💻 Informatique", "✨ Autre matière"],
+            optLiv: ["Collège", "Lycée", "Université", "Concours et Examens"],
+            optMod: ["💡 Explication & Dialogue", "🗺️ Carte mentale", "🎙️ Examen oral simulé"],
+            a11yT: "♿ Options d'Accessibilité", c1: "🌗 Contraste Élevé", c2: "🔍 Texte Agrandi", c3: "📖 Espacement Dyslexie",
+            a11yH: "Raccourci clavier : appuyez sur Ctrl + Espace pour activer ou arrêter le micro.",
+            faqT: "❓ FAQ — Melisya Study", faqOk: "Compris",
+            faqB: "<p><strong>1. Puis-je discuter de mes cours ?</strong><br>Oui ! Importez une photo ou un PDF (jusqu'à 6 pages) et posez vos questions.</p><p><strong>2. Comment fonctionne la voix ?</strong><br>Cliquez sur le micro ou appuyez sur Ctrl + Espace.</p><p><strong>3. L'abonnement Melisya Langues est-il valable ?</strong><br>Oui ! Un seul compte Pro ou Family débloque les deux applications.</p>",
+            authT: "👤 Compte Melisya", authD: "Un compte unique pour Melisya Langues et Melisya Study.", passL: "Mot de passe (min. 6 caractères)", login: "Connexion", signup: "Inscription gratuite",
+            plansT: "⭐ Passeport Unique Melisya", plansD: "Activez Melisya Pro (7,99 €/mois) ou Family (14,99 €/mois) sur Melisya.app pour débloquer les deux applications.", goPlans: "Voir les Offres sur Melisya.app", skipPlans: "Continuer gratuitement", close: "Fermer"
         },
         German: {
             sub: "Sprich mit Melisya, lade Notizen/PDFs hoch und übe für Prüfungen",
+            status: "Bereit, dir beim Lernen zu helfen",
             welcome: "Hallo! Ich bin Melisya Study. Wähle dein Fach, hänge bei Bedarf ein Foto oder PDF an und schreibe oder diktiere, was du heute lernen möchtest!",
             mat: "📚 Fach", liv: "🎯 Lernniveau", mod: "🧠 Lernmodus",
-            mic: "🎙️ Sprechen (Strg+Leertaste)", file: "📸 Foto/PDF anhängen:", ask: "🚀 Senden",
-            placeholder: "Schreibe hier deine Frage oder Antwort...",
-            optMod: ["💡 Schritt-für-Schritt-Erklärung", "🗺️ Mindmap", "🎙️ Mündliche Prüfungssimulation"],
-            optLiv: ["Mittelstufe", "Oberstufe", "Universität", "Prüfungen"]
+            mic: "🎙️ Sprechen (Strg+Leertaste)", file: "📸 Foto/PDF anhängen", ask: "🚀 Senden",
+            download: "💾 Notizen herunterladen (.txt)",
+            a11y: "♿ Barrierefreiheit", auth: "👤 Anmelden / Registrieren", langs: "🗣️ Melisya Sprachen",
+            faq: "❓ So funktioniert's / FAQ", install: "📲 App installieren", plans: "⭐ Pro & Family Pläne",
+            placeholder: "Schreibe hier (z. B. 'Erkläre diesen Schritt', 'Prüfe mich zu diesem PDF'...)",
+            optMat: ["📐 Mathematik & Geometrie", "⚗️ Physik & Chemie", "🏛️ Geschichte & Philosophie", "📖 Literatur", "⚖️ Recht & Wirtschaft", "🧬 Biologie & Medizin", "💻 Informatik", "✨ Anderes Fach"],
+            optLiv: ["Mittelstufe", "Oberstufe", "Universität", "Prüfungen"],
+            optMod: ["💡 Erklärung & Dialog", "🗺️ Mindmap", "🎙️ Mündliche Prüfung"],
+            a11yT: "♿ Barrierefreiheit", c1: "🌗 Hoher Kontrast", c2: "🔍 Große Schrift", c3: "📖 Legasthenie-Abstand",
+            a11yH: "Tastenkürzel: Drücke Strg + Leertaste, um das Mikrofon zu starten oder zu stoppen.",
+            faqT: "❓ Häufige Fragen — Melisya Study", faqOk: "Verstanden",
+            faqB: "<p><strong>1. Kann ich über meine Notizen sprechen?</strong><br>Ja! Lade ein Foto oder PDF (bis zu 6 Seiten) hoch und stelle Fragen.</p><p><strong>2. Wie funktioniert die Spracheingabe?</strong><br>Klicke auf das Mikrofon oder drücke Strg + Leertaste.</p><p><strong>3. Gilt mein Melisya Sprachen Abo auch hier?</strong><br>Ja! Ein Pro- oder Family-Konto schaltet beide Apps frei.</p>",
+            authT: "👤 Melisya Konto", authD: "Ein Konto für Melisya Sprachen und Melisya Study.", passL: "Passwort (mind. 6 Zeichen)", login: "Anmelden", signup: "Kostenlos registrieren",
+            plansT: "⭐ Melisya Kombi-Pass", plansD: "Mit Melisya Pro (7,99 €/Monat) oder Family (14,99 €/Monat) auf Melisya.app nutzt du beide Apps unbegrenzt.", goPlans: "Pläne auf Melisya.app ansehen", skipPlans: "Kostenlos fortfahren", close: "Schließen"
         },
         Portuguese: {
             sub: "Converse com Melisya, envie notas/PDFs e prepare provas orais",
+            status: "Pronta para ajudar você a estudar",
             welcome: "Olá! Sou a Melisya Study. Escolha a matéria, anexe uma foto ou PDF se quiser, e escreva ou dite o que deseja estudar hoje!",
             mat: "📚 Matéria", liv: "🎯 Nível de estudo", mod: "🧠 Modo de estudo",
-            mic: "🎙️ Falar (Ctrl+Espaço)", file: "📸 Anexar Foto/PDF:", ask: "🚀 Enviar",
-            placeholder: "Escreva sua pergunta ou resposta aqui...",
-            optMod: ["💡 Explicação passo a passo", "🗺️ Mapa conceitual", "🎙️ Prova oral simulada"],
-            optLiv: ["Ensino Fundamental", "Ensino Médio", "Universidade", "Concursos e Exames"]
+            mic: "🎙️ Falar (Ctrl+Espaço)", file: "📸 Anexar Foto/PDF", ask: "🚀 Enviar",
+            download: "💾 Baixar anotações (.txt)",
+            a11y: "♿ Acessibilidade", auth: "👤 Entrar / Cadastrar", langs: "🗣️ Melisya Idiomas",
+            faq: "❓ Como funciona / FAQ", install: "📲 Instalar App", plans: "⭐ Planos Pro & Family",
+            placeholder: "Escreva aqui (ex. 'Explique este passo', 'Faça uma prova oral deste PDF'...)",
+            optMat: ["📐 Matemática e Geometria", "⚗️ Física e Química", "🏛️ História e Filosofia", "📖 Literatura", "⚖️ Direito e Economia", "🧬 Biologia e Medicina", "💻 Informática", "✨ Outra matéria"],
+            optLiv: ["Ensino Fundamental", "Ensino Médio", "Universidade", "Concursos e Exames"],
+            optMod: ["💡 Explicação e Diálogo", "🗺️ Mapa conceitual", "🎙️ Prova oral simulada"],
+            a11yT: "♿ Opções de Acessibilidade", c1: "🌗 Alto Contraste", c2: "🔍 Texto Ampliado", c3: "📖 Leitura Fácil / Dislexia",
+            a11yH: "Atalho de teclado: pressione Ctrl + Espaço para iniciar ou parar o microfone.",
+            faqT: "❓ Perguntas Frequentes — Melisya Study", faqOk: "Entendi",
+            faqB: "<p><strong>1. Posso conversar sobre minhas anotações?</strong><br>Sim! Envie uma foto ou PDF (até 6 páginas) e tire suas dúvidas.</p><p><strong>2. Como funciona a voz?</strong><br>Clique no microfone ou pressione Ctrl + Espaço.</p><p><strong>3. A assinatura do Melisya Idiomas vale aqui?</strong><br>Sim! Uma única conta Pro ou Family libera os dois aplicativos.</p>",
+            authT: "👤 Conta Melisya", authD: "Uma única conta para Melisya Idiomas e Melisya Study.", passL: "Senha (mín. 6 caracteres)", login: "Entrar", signup: "Cadastrar grátis",
+            plansT: "⭐ Passe Único Melisya", plansD: "Ative o Melisya Pro (7,99 €/mês) ou Family (14,99 €/mês) em Melisya.app para liberar os dois apps.", goPlans: "Ver Planos em Melisya.app", skipPlans: "Continuar grátis", close: "Fechar"
         }
     };
 
     function handleLangChange() {
         const sel = document.getElementById("studyLang");
         const custom = document.getElementById("customStudyLang");
-        if (sel.value === "Altro") {
-            custom.classList.remove("hidden");
-            custom.focus();
-        } else {
-            custom.classList.add("hidden");
-        }
+        if (sel.value === "Altro") { custom.classList.remove("hidden"); custom.focus(); }
+        else { custom.classList.add("hidden"); }
         updateLangUI();
     }
 
     function detectBrowserLang() {
         const nav = (navigator.language || "it").slice(0, 2).toLowerCase();
         const map = { it: "Italian", en: "English", es: "Spanish", fr: "French", de: "German", pt: "Portuguese" };
-        const sel = document.getElementById("studyLang");
-        if (map[nav]) {
-            sel.value = map[nav];
-        } else {
-            sel.value = "Altro";
-        }
+        document.getElementById("studyLang").value = map[nav] || "Altro";
         handleLangChange();
     }
 
     function updateLangUI() {
         const lang = document.getElementById("studyLang").value;
-        const t = UI_TEXT[lang] || UI_TEXT.English;
-        document.getElementById("uiSub").innerText = t.sub;
-        document.getElementById("lblMateria").innerText = t.mat;
-        document.getElementById("lblLivello").innerText = t.liv;
-        document.getElementById("lblModalita").innerText = t.mod;
-        document.getElementById("micBtn").innerText = t.mic;
-        document.getElementById("lblFile").innerText = t.file;
-        document.getElementById("askBtn").innerText = t.ask;
+        const t = I18N[lang] || I18N.English;
+        const setTxt = (id, val) => { const el = document.getElementById(id); if (el && val) el.innerText = val; };
+        const setHtml = (id, val) => { const el = document.getElementById(id); if (el && val) el.innerHTML = val; };
 
-        const wMsg = document.getElementById("welcomeMsg");
-        if (wMsg) wMsg.innerText = t.welcome;
+        setTxt("uiSub", t.sub);
+        setTxt("tutorStatus", t.status);
+        setTxt("welcomeMsg", t.welcome);
+        setTxt("lblMateria", t.mat);
+        setTxt("lblLivello", t.liv);
+        setTxt("lblModalita", t.mod);
+        setTxt("micBtn", t.mic);
+        setTxt("lblFile", t.file);
+        setTxt("askBtn", t.ask);
+        setTxt("btnDownload", t.download);
+        setTxt("btnA11y", t.a11y);
+        setTxt("linkLangs", t.langs);
+        setTxt("btnFaq", t.faq);
+        setTxt("btnInstall", t.install);
+        setTxt("btnPlans", t.plans);
+        if (!window.isLoggedUser) setTxt("authBtn", t.auth);
 
         const domInput = document.getElementById("domanda");
         if (domInput) domInput.placeholder = t.placeholder;
 
-        const modSel = document.getElementById("modalita");
-        if (modSel && t.optMod) {
-            Array.from(modSel.options).forEach((opt, i) => { if (t.optMod[i]) opt.text = t.optMod[i]; });
-        }
-        const livSel = document.getElementById("livello");
-        if (livSel && t.optLiv) {
-            Array.from(livSel.options).forEach((opt, i) => { if (t.optLiv[i]) opt.text = t.optLiv[i]; });
-        }
-                const MODALS_I18N = {
-            Italian: { a11yT: "♿ Opzioni di Accessibilità", c1: "🌗 Alto Contrasto", c2: "🔍 Testo Ingrandito", c3: "📖 Alta Leggibilità / Dislessia", faqT: "❓ Domande Frequenti — Melisya Study", faqOk: "Ho capito", authT: "👤 Account Melisya", authD: "Un unico account per Melisya Lingue e Melisya Study.", passL: "Password (min. 6 caratteri)", login: "Accedi", signup: "Registrati gratis", plansT: "⭐ Passaporto Unico Melisya", plansD: "Attivando Melisya Pro (7,99 €/mese) o Family (14,99 €/mese) su Melisya.app sblocchi illimitatamente entrambe le piattaforme.", goPlans: "Vai ai Piani su Melisya.app", skipPlans: "Continua gratis", close: "Chiudi" },
-            English: { a11yT: "♿ Accessibility Options", c1: "🌗 High Contrast", c2: "🔍 Large Text", c3: "📖 Dyslexia-Friendly Spacing", faqT: "❓ FAQ — Melisya Study", faqOk: "Got it", authT: "👤 Melisya Account", authD: "One account for both Melisya Languages and Melisya Study.", passL: "Password (min. 6 chars)", login: "Sign In", signup: "Sign Up Free", plansT: "⭐ Melisya All-Access Pass", plansD: "Upgrade to Melisya Pro (€7.99/mo) or Family (€14.99/mo) on Melisya.app to unlock unlimited access to both apps.", goPlans: "View Plans on Melisya.app", skipPlans: "Continue for free", close: "Close" },
-            Spanish: { a11yT: "♿ Opciones de Accesibilidad", c1: "🌗 Alto Contraste", c2: "🔍 Texto Grande", c3: "📖 Lectura Fácil / Dislexia", faqT: "❓ Preguntas Frecuentes — Melisya Study", faqOk: "Entendido", authT: "👤 Cuenta Melisya", authD: "Una única cuenta para Melisya Idiomas y Melisya Study.", passL: "Contraseña (mín. 6 caracteres)", login: "Entrar", signup: "Registrarse gratis", plansT: "⭐ Pase Único Melisya", plansD: "Activa Melisya Pro (7,99 €/mes) o Family (14,99 €/mes) en Melisya.app para desbloquear ambas plataformas sin límites.", goPlans: "Ver Planes en Melisya.app", skipPlans: "Continuar gratis", close: "Cerrar" },
-            French: { a11yT: "♿ Options d'Accessibilité", c1: "🌗 Contraste Élevé", c2: "🔍 Texte Agrandi", c3: "📖 Espacement Dyslexie", faqT: "❓ FAQ — Melisya Study", faqOk: "Compris", authT: "👤 Compte Melisya", authD: "Un compte unique pour Melisya Langues et Melisya Study.", passL: "Mot de passe (min. 6 caractères)", login: "Connexion", signup: "Inscription gratuite", plansT: "⭐ Passeport Unique Melisya", plansD: "Activez Melisya Pro (7,99 €/mois) ou Family (14,99 €/mois) sur Melisya.app pour débloquer les deux applications.", goPlans: "Voir les Offres sur Melisya.app", skipPlans: "Continuer gratuitement", close: "Fermer" },
-            German: { a11yT: "♿ Barrierefreiheit", c1: "🌗 Hoher Kontrast", c2: "🔍 Große Schrift", c3: "📖 Legasthenie-Abstand", faqT: "❓ Häufige Fragen — Melisya Study", faqOk: "Verstanden", authT: "👤 Melisya Konto", authD: "Ein Konto für Melisya Sprachen und Melisya Study.", passL: "Passwort (mind. 6 Zeichen)", login: "Anmelden", signup: "Kostenlos registrieren", plansT: "⭐ Melisya Kombi-Pass", plansD: "Mit Melisya Pro (7,99 €/Monat) oder Family (14,99 €/Monat) auf Melisya.app nutzt du beide Apps unbegrenzt.", goPlans: "Pläne auf Melisya.app ansehen", skipPlans: "Kostenlos fortfahren", close: "Schließen" },
-            Portuguese: { a11yT: "♿ Opções de Acessibilidade", c1: "🌗 Alto Contraste", c2: "🔍 Texto Ampliado", c3: "📖 Leitura Fácil / Dislexia", faqT: "❓ Perguntas Frequentes — Melisya Study", faqOk: "Entendi", authT: "👤 Conta Melisya", authD: "Uma única conta para Melisya Idiomas e Melisya Study.", passL: "Senha (mín. 6 caracteres)", login: "Entrar", signup: "Cadastrar grátis", plansT: "⭐ Passe Único Melisya", plansD: "Ative o Melisya Pro (7,99 €/mês) ou Family (14,99 €/mês) em Melisya.app para liberar acesso ilimitado aos dois apps.", goPlans: "Ver Planos em Melisya.app", skipPlans: "Continuar grátis", close: "Fechar" }
+        const syncOpts = (id, arr) => {
+            const sel = document.getElementById(id);
+            if (sel && arr) Array.from(sel.options).forEach((opt, i) => { if (arr[i]) opt.text = arr[i]; });
         };
-        const m = MODALS_I18N[lang] || MODALS_I18N.English;
-        setTxt("a11yTitle", m.a11yT); setTxt("btnContrast", m.c1); setTxt("btnLargeTxt", m.c2); setTxt("btnDyslexia", m.c3);
-        setTxt("faqTitle", m.faqT); setTxt("btnFaqOk", m.faqOk);
-        setTxt("authModalTitle", m.authT); setTxt("authDesc", m.authD); setTxt("lblAuthPass", m.passL); setTxt("btnLogin", m.login); setTxt("btnSignup", m.signup);
-        setTxt("plansModalTitle", m.plansT); setTxt("plansDesc", m.plansD); setTxt("btnGoPlans", m.goPlans); setTxt("btnSkipPlans", m.skipPlans);
-        document.querySelectorAll(".btn-close-modal").forEach(b => b.innerText = m.close);
+        syncOpts("materia", t.optMat);
+        syncOpts("livello", t.optLiv);
+        syncOpts("modalita", t.optMod);
+
+        setTxt("a11yTitle", t.a11yT); setTxt("btnContrast", t.c1); setTxt("btnLargeTxt", t.c2); setTxt("btnDyslexia", t.c3); setTxt("a11yHint", t.a11yH);
+        setTxt("faqTitle", t.faqT); setHtml("faqBody", t.faqB); setTxt("btnFaqOk", t.faqOk);
+        setTxt("authModalTitle", t.authT); setTxt("authDesc", t.authD); setTxt("lblAuthPass", t.passL); setTxt("btnLogin", t.login); setTxt("btnSignup", t.signup);
+        setTxt("plansModalTitle", t.plansT); setTxt("plansDesc", t.plansD); setTxt("btnGoPlans", t.goPlans); setTxt("btnSkipPlans", t.skipPlans);
+        document.querySelectorAll(".btn-close-modal").forEach(b => b.innerText = t.close);
     }
-
-
-    function announce(msg) {
-        const el = document.getElementById("a11yAnnouncer");
-        el.innerText = "";
-        setTimeout(() => { el.innerText = msg; }, 40);
-    }
-
     function toggleBraille() {
         brailleMode = !brailleMode;
-        document.getElementById("brailleBtn").innerText = brailleMode ? "⠿ Modalità Braille: ON" : "⠿ Modalità Braille: OFF";
-        document.getElementById("chatBox").style.fontFamily = brailleMode ? "monospace" : "";
-        document.getElementById("chatBox").style.letterSpacing = brailleMode ? "0.06em" : "";
-        announce(brailleMode ? "Modalità Braille attivata" : "Modalità Braille disattivata");
+        document.getElementById("brailleBtn").innerText = brailleMode ? "⠿ Braille: ON" : "⠿ Braille: OFF";
+        const box = document.getElementById("chatBox");
+        box.style.fontFamily = brailleMode ? "monospace" : "";
+        box.style.letterSpacing = brailleMode ? "0.06em" : "";
+        box.style.lineHeight = brailleMode ? "1.9" : "";
     }
 
     const studyAudio = document.getElementById("studyAudio");
     const studyIdle = document.getElementById("studyIdle");
     const studyTalking = document.getElementById("studyTalking");
-    const tutorStatus = document.getElementById("tutorStatus");
+    studyAudio.onplay = () => { studyIdle.classList.add("hidden"); studyTalking.classList.remove("hidden"); studyTalking.play().catch(()=>{}); };
+    studyAudio.onended = () => { studyTalking.pause(); studyTalking.classList.add("hidden"); studyIdle.classList.remove("hidden"); };
 
-    studyAudio.onplay = () => {
-        studyIdle.classList.add("hidden");
-        studyTalking.classList.remove("hidden");
-        studyTalking.play().catch(() => {});
-        tutorStatus.innerText = "🗣️ Melisya sta spiegando...";
-    };
-    studyAudio.onended = () => {
-        studyTalking.pause();
-        studyTalking.classList.add("hidden");
-        studyIdle.classList.remove("hidden");
-        tutorStatus.innerText = "Pronta per la prossima domanda";
-    };
+    async function toggleVoiceDictation() {
+        const btn = document.getElementById("micBtn");
+        if (isDictating && mediaRec) { mediaRec.stop(); return; }
+        try {
+            const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            mediaRec = new MediaRecorder(stream);
+            const chunks = [];
+            isDictating = true;
+            btn.innerText = "⏹️ Stop";
+            mediaRec.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
+            mediaRec.onstop = async () => {
+                isDictating = false;
+                stream.getTracks().forEach(t => t.stop());
+                btn.innerText = "⏳ ...";
+                const fd = new FormData();
+                fd.append("audio", new Blob(chunks, { type: "audio/webm" }), "q.webm");
+                const res = await fetch("/trascrivi_voce", { method: "POST", body: fd });
+                const data = await res.json();
+                if (data.testo) {
+                    const box = document.getElementById("domanda");
+                    box.value = (box.value ? box.value + " " : "") + data.testo;
+                }
+                updateLangUI();
+            };
+            mediaRec.start();
+        } catch (err) { alert("Microphone permission required."); }
+    }
 
-    function appendChatMsg(text, who, audioSrc, quizList) {
-        const box = document.getElementById("chatBox");
+    document.addEventListener("keydown", e => {
+        if (e.ctrlKey && e.code === "Space") { e.preventDefault(); toggleVoiceDictation(); }
+    });
+
+    async function checkAuth() {
+        const res = await fetch("/auth/me");
+        const data = await res.json();
+        if (data.authenticated) {
+            window.isLoggedUser = true;
+            document.getElementById("authBtn").innerText = "👤 " + data.user.email + " (" + data.plan.toUpperCase() + ")";
+            if (data.plan === "pro" || data.plan === "family") {
+                document.getElementById("quotaTag").innerText = "⭐ " + data.plan.toUpperCase() + " ∞";
+            }
+        }
+    }
+
+    async function submitAuth(url) {
+        const email = document.getElementById("authEmail").value;
+        const password = document.getElementById("authPass").value;
+        const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email, password }) });
+        const data = await res.json();
+        if (data.ok) { closeModal("authModal"); checkAuth(); }
+        else alert(data.errore || "Error");
+    }
+
+    function appendChat(text, sender, quizList, audioUrl) {
+        const chatBox = document.getElementById("chatBox");
         const div = document.createElement("div");
-        div.className = "msg " + who;
+        div.className = "msg " + sender;
         div.innerText = text;
 
-        if (who === "tutor" && audioSrc) {
-            const btn = document.createElement("button");
-            btn.type = "button";
-            btn.style.cssText = "display:block; margin-top:8px; background:#eff6ff; border:1px solid #bfdbfe; color:#1d4ed8; padding:4px 10px; border-radius:8px; font-size:0.8rem; font-weight:700; cursor:pointer;";
-            btn.innerText = "🔊 Riascolta spiegazione";
-            btn.onclick = () => { studyAudio.src = audioSrc; studyAudio.play().catch(() => {}); };
-            div.appendChild(btn);
-        }
-
-        if (who === "tutor" && Array.isArray(quizList) && quizList.length > 0) {
-            quizList.forEach((q, idx) => {
+        if (sender === "melisya") {
+            if (audioUrl) {
+                const aBtn = document.createElement("button");
+                aBtn.type = "button";
+                aBtn.style.cssText = "display:inline-block; margin-top:8px; background:#eff6ff; border:1px solid #bfdbfe; color:#1d4ed8; padding:4px 10px; border-radius:8px; font-weight:700; cursor:pointer; font-size:0.8rem;";
+                aBtn.innerText = "🔊 Audio";
+                aBtn.onclick = () => { studyAudio.src = audioUrl; studyAudio.play(); };
+                div.appendChild(document.createElement("br"));
+                div.appendChild(aBtn);
+            }
+            (quizList || []).forEach((q, idx) => {
                 const qDiv = document.createElement("div");
                 qDiv.className = "quiz-item";
                 const strong = document.createElement("strong");
-                strong.innerText = `🧠 Verifica ${idx + 1}: `;
+                strong.innerText = `🧠 Quiz ${idx + 1}: `;
                 qDiv.appendChild(strong);
                 qDiv.appendChild(document.createTextNode(q.domanda || ""));
-
                 (q.opzioni || []).forEach((opt, oIdx) => {
                     const b = document.createElement("button");
                     b.type = "button";
@@ -396,71 +479,8 @@
                 div.appendChild(qDiv);
             });
         }
-
-        box.appendChild(div);
-        box.scrollTop = box.scrollHeight;
-    }
-
-    async function toggleVoiceDictation() {
-        const btn = document.getElementById("micBtn");
-        if (isDictating && mediaRec) { mediaRec.stop(); return; }
-        try {
-            const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-            mediaRec = new MediaRecorder(stream);
-            const chunks = [];
-            isDictating = true;
-            btn.innerText = "⏹️ Stop (Invio)";
-            tutorStatus.innerText = "🎙️ Ti sto ascoltando...";
-
-            mediaRec.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
-            mediaRec.onstop = async () => {
-                isDictating = false;
-                stream.getTracks().forEach(t => t.stop());
-                btn.innerText = "⏳ Trascrizione...";
-                const fd = new FormData();
-                fd.append("audio", new Blob(chunks, { type: "audio/webm" }), "q.webm");
-                const res = await fetch("/trascrivi_voce", { method: "POST", body: fd });
-                const data = await res.json();
-                updateLangUI();
-                if (data.testo) {
-                    document.getElementById("domanda").value = data.testo;
-                    chiediAMelisya();
-                } else {
-                    tutorStatus.innerText = "Pronta ad aiutarti nello studio";
-                }
-            };
-            mediaRec.start();
-        } catch (err) {
-            alert("Permesso microfono necessario per parlare.");
-        }
-    }
-
-    document.addEventListener("keydown", e => {
-        if (e.ctrlKey && e.code === "Space") { e.preventDefault(); toggleVoiceDictation(); }
-    });
-
-    async function checkAuth() {
-        const res = await fetch("/auth/me");
-        const data = await res.json();
-        if (data.authenticated) {
-            document.getElementById("authBtn").innerText = "👤 " + data.user.email + " (" + data.plan.toUpperCase() + ")";
-            if (data.plan === "pro" || data.plan === "family") {
-                document.getElementById("quotaTag").innerText = "⭐ " + data.plan.toUpperCase() + " Illimitato";
-            }
-        }
-    }
-
-    async function submitAuth(url) {
-        const email = document.getElementById("authEmail").value;
-        const password = document.getElementById("authPass").value;
-        const res = await fetch(url, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ email, password })
-        });
-        const data = await res.json();
-        if (data.ok) { closeModal("authModal"); checkAuth(); }
-        else alert(data.errore || "Errore autenticazione");
+        chatBox.appendChild(div);
+        chatBox.scrollTop = chatBox.scrollHeight;
     }
 
     function downloadChatNotes() {
@@ -468,26 +488,26 @@
         const blob = new Blob([txt], { type: "text/plain;charset=utf-8" });
         const a = document.createElement("a");
         a.href = URL.createObjectURL(blob);
-        a.download = "Melisya_Study_Sessione.txt";
+        a.download = "Melisya_Study_Notes.txt";
         a.click();
     }
 
     async function chiediAMelisya() {
         const btn = document.getElementById("askBtn");
         const domEl = document.getElementById("domanda");
-        const fileEl = document.getElementById("fileInput");
         const domanda = domEl.value.trim();
+        const fileEl = document.getElementById("fileInput");
         const hasFile = fileEl.files.length > 0;
         if (!domanda && !hasFile) return;
 
-        appendChatMsg(domanda || ("📎 Allegato: " + fileEl.files[0].name), "user");
+        appendChat(domanda || ("📎 " + fileEl.files[0].name), "user");
         domEl.value = "";
         btn.disabled = true;
-        tutorStatus.innerText = "⏳ Melisya sta ragionando...";
+        btn.innerText = "⏳ ...";
 
-        const fd = new FormData();
         const selLang = document.getElementById("studyLang").value;
         const customLang = (document.getElementById("customStudyLang").value || "").trim();
+        const fd = new FormData();
         fd.append("lingua_studio", (selLang === "Altro" && customLang) ? customLang : (selLang === "Altro" ? "English" : selLang));
         fd.append("materia", document.getElementById("materia").value);
         fd.append("livello", document.getElementById("livello").value);
@@ -498,31 +518,23 @@
         try {
             const res = await fetch("/spiega", { method: "POST", body: fd });
             const data = await res.json();
-            fileEl.value = "";
             if (data.errore) {
                 alert(data.errore);
                 if (data.upgrade_required) openModal("plansModal");
-                tutorStatus.innerText = "Pronta ad aiutarti nello studio";
             } else {
-                appendChatMsg(data.risposta || "", "tutor", data.audio_url, data.quiz);
-                announce("Nuova risposta di Melisya.");
+                appendChat(data.risposta || "", "melisya", data.quiz, data.audio_url);
+                if (data.audio_url) { studyAudio.src = data.audio_url; studyAudio.play().catch(()=>{}); }
                 if (data.piano === "pro" || data.piano === "family" || data.rimasti >= 900) {
-                    document.getElementById("quotaTag").innerText = "⭐ PRO Illimitato";
+                    document.getElementById("quotaTag").innerText = "⭐ PRO ∞";
                 } else {
-                    document.getElementById("quotaTag").innerText = "⏳ Rimasti: " + data.rimasti;
-                }
-                if (data.audio_url) {
-                    studyAudio.src = data.audio_url;
-                    studyAudio.play().catch(() => { tutorStatus.innerText = "Pronta per la prossima domanda"; });
-                } else {
-                    tutorStatus.innerText = "Pronta per la prossima domanda";
+                    document.getElementById("quotaTag").innerText = "⏳ " + data.rimasti;
                 }
             }
-        } catch (err) {
-            alert("Errore di connessione con Melisya Study.");
-            tutorStatus.innerText = "Pronta ad aiutarti nello studio";
-        }
+        } catch (err) { alert("Connection error."); }
+        fileEl.value = "";
+        document.getElementById("fileNameTag").innerText = "";
         btn.disabled = false;
+        updateLangUI();
     }
 
     detectBrowserLang();
