@@ -129,7 +129,7 @@
 </main>
 
 <footer>
-    <strong>Melisya Study</strong> — Ecosistema Melisya AI
+    <strong>Melisya Study</strong> — <span id="footerEco">Ecosistema Melisya AI</span>
     <button type="button" id="btnFaq" onclick="openModal('faqModal')">❓ Come funziona / FAQ</button>
     <button type="button" id="btnInstall" onclick="installStudyApp()">📲 Installa App</button>
     <button type="button" id="btnPlans" onclick="openModal('plansModal')">⭐ Piani Pro &amp; Family</button>
@@ -199,6 +199,12 @@
     const I18N = {
         Italian: {
             sub: "Dialoga con Melisya, carica appunti/PDF e preparati alle interrogazioni",
+            eco: "Ecosistema Melisya AI",
+            eco: "Melisya AI Ecosystem",
+            eco: "Melisya AI Ecosystem",
+            eco: "Écosystème Melisya AI",
+            eco: "Melisya AI Ökosystem",
+            eco: "Melisya AI Ökosystem",
             status: "Pronta ad aiutarti nello studio",
             welcome: "Ciao! Sono Melisya Study. Scegli la materia, allega una foto o un PDF se vuoi, e scrivimi o dettami cosa vuoi studiare oggi!",
             mat: "📚 Materia", liv: "🎯 Livello di studio", mod: "🧠 Modalità didattica",
@@ -341,6 +347,7 @@
         const setHtml = (id, val) => { const el = document.getElementById(id); if (el && val) el.innerHTML = val; };
 
         setTxt("uiSub", t.sub);
+        setTxt("footerEco", t.eco);
         setTxt("tutorStatus", t.status);
         setTxt("welcomeMsg", t.welcome);
         setTxt("lblMateria", t.mat);
