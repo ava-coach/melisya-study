@@ -113,9 +113,8 @@
 
     <section class="card" aria-label="Dialogo con Melisya">
         <div id="chatBox" class="chat-box" aria-live="polite">
-            <div class="msg tutor">Ciao! Sono Melisya, la tua tutor personale. Carica la foto di un esercizio o un PDF di appunti, oppure chiedimi qualsiasi argomento: possiamo discuterne insieme passo dopo passo!</div>
+            <div id="welcomeMsg" class="msg melisya">Ciao! Sono Melisya Study. Scegli la materia, allega una foto o un PDF se vuoi, e scrivimi o dettami cosa vuoi studiare oggi!</div>
         </div>
-
         <div class="input-bar">
             <label for="domanda" id="lblDomanda" class="sr-only">Scrivi o detta a Melisya</label>
             <textarea id="domanda" rows="2" placeholder="Scrivi qui (es. 'Non ho capito questo passaggio', 'Interrogami su questo PDF'...)"></textarea>
@@ -202,14 +201,63 @@
     function openModal(id) { document.getElementById(id).classList.remove("hidden"); }
     function closeModal(id) { document.getElementById(id).classList.add("hidden"); }
 
-    const UI_TEXT = {
-        Italian: { sub: "Dialoga con Melisya, carica appunti/PDF e preparati alle interrogazioni", mat: "📚 Materia", liv: "🎯 Livello di studio", mod: "🧠 Modalità didattica", mic: "🎙️ Parla (Ctrl+Spazio)", file: "📸 Allega Foto/PDF:", ask: "🚀 Invia" },
-        English: { sub: "Chat with Melisya, upload notes/PDFs, and prep for oral exams", mat: "📚 Subject", liv: "🎯 Study Level", mod: "🧠 Learning Mode", mic: "🎙️ Speak (Ctrl+Space)", file: "📸 Attach Photo/PDF:", ask: "🚀 Send" },
-        Spanish: { sub: "Conversa con Melisya, sube apuntes/PDF y prepara exámenes", mat: "📚 Asignatura", liv: "🎯 Nivel de estudio", mod: "🧠 Modo didáctico", mic: "🎙️ Hablar (Ctrl+Espacio)", file: "📸 Adjuntar Foto/PDF:", ask: "🚀 Enviar" },
-        French: { sub: "Discutez avec Melisya, importez vos cours/PDF et préparez vos oraux", mat: "📚 Matière", liv: "🎯 Niveau d'études", mod: "🧠 Mode d'apprentissage", mic: "🎙️ Parler (Ctrl+Espace)", file: "📸 Joindre Photo/PDF :", ask: "🚀 Envoyer" },
-        German: { sub: "Sprich mit Melisya, lade Notizen/PDFs hoch und übe für Prüfungen", mat: "📚 Fach", liv: "🎯 Lernniveau", mod: "🧠 Lernmodus", mic: "🎙️ Sprechen (Strg+Leertaste)", file: "📸 Foto/PDF anhängen:", ask: "🚀 Senden" },
-        Portuguese: { sub: "Converse com Melisya, envie notas/PDFs e prepare provas orais", mat: "📚 Matéria", liv: "🎯 Nível de estudo", mod: "🧠 Modo de estudo", mic: "🎙️ Falar (Ctrl+Espaço)", file: "📸 Anexar Foto/PDF:", ask: "🚀 Enviar" }
+        const UI_TEXT = {
+        Italian: {
+            sub: "Dialoga con Melisya, carica appunti/PDF e preparati alle interrogazioni",
+            welcome: "Ciao! Sono Melisya Study. Scegli la materia, allega una foto o un PDF se vuoi, e scrivimi o dettami cosa vuoi studiare oggi!",
+            mat: "📚 Materia", liv: "🎯 Livello di studio", mod: "🧠 Modalità didattica",
+            mic: "🎙️ Parla (Ctrl+Spazio)", file: "📸 Allega Foto/PDF:", ask: "🚀 Invia",
+            placeholder: "Scrivi qui la tua domanda o risposta...",
+            optMod: ["💡 Spiegazione passo-passo", "🗺️ Mappa concettuale", "🎙️ Interrogazione orale simulata"],
+            optLiv: ["Scuola Media", "Scuola Superiore", "Università", "Concorsi ed Esami"]
+        },
+        English: {
+            sub: "Chat with Melisya, upload notes/PDFs, and prep for oral exams",
+            welcome: "Hi! I'm Melisya Study. Choose your subject, attach a photo or PDF if you'd like, and type or dictate what you want to study today!",
+            mat: "📚 Subject", liv: "🎯 Study Level", mod: "🧠 Learning Mode",
+            mic: "🎙️ Speak (Ctrl+Space)", file: "📸 Attach Photo/PDF:", ask: "🚀 Send",
+            placeholder: "Type your question or answer here...",
+            optMod: ["💡 Step-by-step explanation", "🗺️ Concept map", "🎙️ Simulated oral exam"],
+            optLiv: ["Middle School", "High School", "University", "Professional Exams"]
+        },
+        Spanish: {
+            sub: "Conversa con Melisya, sube apuntes/PDF y prepara exámenes",
+            welcome: "¡Hola! Soy Melisya Study. Elige la asignatura, adjunta una foto o PDF si quieres, y escribe o dicta qué quieres estudiar hoy.",
+            mat: "📚 Asignatura", liv: "🎯 Nivel de estudio", mod: "🧠 Modo didáctico",
+            mic: "🎙️ Hablar (Ctrl+Espacio)", file: "📸 Adjuntar Foto/PDF:", ask: "🚀 Enviar",
+            placeholder: "Escribe aquí tu pregunta o respuesta...",
+            optMod: ["💡 Explicación paso a paso", "🗺️ Mapa conceptual", "🎙️ Examen oral simulado"],
+            optLiv: ["Secundaria", "Bachillerato", "Universidad", "Oposiciones y Exámenes"]
+        },
+        French: {
+            sub: "Discutez avec Melisya, importez vos cours/PDF et préparez vos oraux",
+            welcome: "Bonjour ! Je suis Melisya Study. Choisissez votre matière, joignez une photo ou un PDF si vous le souhaitez, et écrivez ou dictez votre sujet.",
+            mat: "📚 Matière", liv: "🎯 Niveau d'études", mod: "🧠 Mode d'apprentissage",
+            mic: "🎙️ Parler (Ctrl+Espace)", file: "📸 Joindre Photo/PDF :", ask: "🚀 Envoyer",
+            placeholder: "Écrivez votre question ou réponse ici...",
+            optMod: ["💡 Explication étape par étape", "🗺️ Carte mentale", "🎙️ Examen oral simulé"],
+            optLiv: ["Collège", "Lycée", "Université", "Concours et Examens"]
+        },
+        German: {
+            sub: "Sprich mit Melisya, lade Notizen/PDFs hoch und übe für Prüfungen",
+            welcome: "Hallo! Ich bin Melisya Study. Wähle dein Fach, hänge bei Bedarf ein Foto oder PDF an und schreibe oder diktiere, was du heute lernen möchtest!",
+            mat: "📚 Fach", liv: "🎯 Lernniveau", mod: "🧠 Lernmodus",
+            mic: "🎙️ Sprechen (Strg+Leertaste)", file: "📸 Foto/PDF anhängen:", ask: "🚀 Senden",
+            placeholder: "Schreibe hier deine Frage oder Antwort...",
+            optMod: ["💡 Schritt-für-Schritt-Erklärung", "🗺️ Mindmap", "🎙️ Mündliche Prüfungssimulation"],
+            optLiv: ["Mittelstufe", "Oberstufe", "Universität", "Prüfungen"]
+        },
+        Portuguese: {
+            sub: "Converse com Melisya, envie notas/PDFs e prepare provas orais",
+            welcome: "Olá! Sou a Melisya Study. Escolha a matéria, anexe uma foto ou PDF se quiser, e escreva ou dite o que deseja estudar hoje!",
+            mat: "📚 Matéria", liv: "🎯 Nível de estudo", mod: "🧠 Modo de estudo",
+            mic: "🎙️ Falar (Ctrl+Espaço)", file: "📸 Anexar Foto/PDF:", ask: "🚀 Enviar",
+            placeholder: "Escreva sua pergunta ou resposta aqui...",
+            optMod: ["💡 Explicação passo a passo", "🗺️ Mapa conceitual", "🎙️ Prova oral simulada"],
+            optLiv: ["Ensino Fundamental", "Ensino Médio", "Universidade", "Concursos e Exames"]
+        }
     };
+
     function handleLangChange() {
         const sel = document.getElementById("studyLang");
         const custom = document.getElementById("customStudyLang");
@@ -221,12 +269,17 @@
         }
         updateLangUI();
     }
+
     function detectBrowserLang() {
         const nav = (navigator.language || "it").slice(0, 2).toLowerCase();
         const map = { it: "Italian", en: "English", es: "Spanish", fr: "French", de: "German", pt: "Portuguese" };
         const sel = document.getElementById("studyLang");
-        if (map[nav]) sel.value = map[nav];
-        updateLangUI();
+        if (map[nav]) {
+            sel.value = map[nav];
+        } else {
+            sel.value = "Altro";
+        }
+        handleLangChange();
     }
 
     function updateLangUI() {
@@ -239,7 +292,23 @@
         document.getElementById("micBtn").innerText = t.mic;
         document.getElementById("lblFile").innerText = t.file;
         document.getElementById("askBtn").innerText = t.ask;
+
+        const wMsg = document.getElementById("welcomeMsg");
+        if (wMsg) wMsg.innerText = t.welcome;
+
+        const domInput = document.getElementById("domanda");
+        if (domInput) domInput.placeholder = t.placeholder;
+
+        const modSel = document.getElementById("modalita");
+        if (modSel && t.optMod) {
+            Array.from(modSel.options).forEach((opt, i) => { if (t.optMod[i]) opt.text = t.optMod[i]; });
+        }
+        const livSel = document.getElementById("livello");
+        if (livSel && t.optLiv) {
+            Array.from(livSel.options).forEach((opt, i) => { if (t.optLiv[i]) opt.text = t.optLiv[i]; });
+        }
     }
+
 
     function announce(msg) {
         const el = document.getElementById("a11yAnnouncer");
