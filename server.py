@@ -277,6 +277,29 @@ def study_manifest():
         ]
 
     })
+    @app.route("/traduci_ui", methods=["POST"])
+def traduci_ui():
+    data = request.get_json(silent=True) or {}
+    lingua = (data.get("lingua") or "").strip()
+    testi = data.get("testi") or {}
+    if not lingua or not isinstance(testi, dict):
+        return jsonify({"errore": "Dati mancanti"}), 400
+    try:
+        prompt = (
+            f"Traduci i valori di questo oggetto JSON in '{lingua}' mantenendo esattamente le stesse chiavi e le eventuali emoji iniziali. "
+            f"Usa un tono naturale e chiaro per un'app didattica. Restituisci SOLO JSON valido.\n"
+            f"{json.dumps(testi, ensure_ascii=False)}"
+        )
+        comp = client.chat.completions.create(
+            model="gpt-4o-mini",
+            messages=[{"role": "user", "content": prompt}],
+            response_format={"type": "json_object"},
+            temperature=0.2
+        )
+        tradotto = json.loads(comp.choices[0].message.content)
+        return jsonify({"ok": True, "tradotto": tradotto})
+    except Exception as e:
+        return jsonify({"errore": str(e)}), 500
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 5000))
     app.run(host="0.0.0.0", port=port)
