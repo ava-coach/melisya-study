@@ -63,7 +63,7 @@
             <option value="Portuguese">🇵🇹 Português</option>
             <option value="Altro">🌐 Altro / Other...</option>
         </select>
-        <input type="text" id="customStudyLang" placeholder="Language (e.g. Arabic, Japanese...)" class="hidden" style="width:185px; padding:6px 10px; border-radius:999px; font-size:0.82rem;">
+        <input type="text" id="customStudyLang" placeholder="Scrivi lingua (es. Arabic, Romanian...)" onchange="translateCustomUI()" class="hidden" style="width:185px; padding:6px 10px; border-radius:999px; font-size:0.82rem;">
         <button type="button" id="btnA11y" onclick="openModal('a11yModal')">♿ Accessibilità</button>
         <span id="quotaTag" onclick="openModal('plansModal')" style="cursor:pointer; font-size:0.83rem; font-weight:700;">⏳ Free: 4/4</span>
         <button type="button" id="authBtn" onclick="openModal('authModal')">👤 Accedi / Registrati</button>
@@ -380,6 +380,57 @@
         setTxt("authModalTitle", t.authT); setTxt("authDesc", t.authD); setTxt("lblAuthPass", t.passL); setTxt("btnLogin", t.login); setTxt("btnSignup", t.signup);
         setTxt("plansModalTitle", t.plansT); setTxt("plansDesc", t.plansD); setTxt("btnGoPlans", t.goPlans); setTxt("btnSkipPlans", t.skipPlans);
         document.querySelectorAll(".btn-close-modal").forEach(b => b.innerText = t.close);
+    }
+        async function translateCustomUI() {
+        const customLang = (document.getElementById("customStudyLang").value || "").trim();
+        if (!customLang) return;
+        const cacheKey = "melisya_study_ui_" + customLang.toLowerCase();
+        const cached = localStorage.getItem(cacheKey);
+        if (cached) {
+            try {
+                I18N[customLang] = JSON.parse(cached);
+                applyCustomDict(I18N[customLang]);
+                return;
+            } catch (e) {}
+        }
+        document.getElementById("tutorStatus").innerText = "⏳ " + customLang + "...";
+        try {
+            const res = await fetch("/traduci_ui", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ lingua: customLang, testi: I18N.English })
+            });
+            const data = await res.json();
+            if (data.ok && data.tradotto) {
+                I18N[customLang] = data.tradotto;
+                localStorage.setItem(cacheKey, JSON.stringify(data.tradotto));
+                applyCustomDict(data.tradotto);
+            }
+        } catch (err) {}
+    }
+
+    function applyCustomDict(t) {
+        if (!t) return;
+        const setTxt = (id, val) => { const el = document.getElementById(id); if (el && val) el.innerText = val; };
+        const setHtml = (id, val) => { const el = document.getElementById(id); if (el && val) el.innerHTML = val; };
+        setTxt("uiSub", t.sub); setTxt("footerEco", t.eco); setTxt("tutorStatus", t.status); setTxt("welcomeMsg", t.welcome);
+        setTxt("lblMateria", t.mat); setTxt("lblLivello", t.liv); setTxt("lblModalita", t.mod);
+        setTxt("micBtn", t.mic); setTxt("lblFile", t.file); setTxt("askBtn", t.ask);
+        setTxt("btnDownload", t.download); setTxt("btnA11y", t.a11y); setTxt("linkLangs", t.langs);
+        setTxt("btnFaq", t.faq); setTxt("btnInstall", t.install); setTxt("btnPlans", t.plans);
+        if (!window.isLoggedUser) setTxt("authBtn", t.auth);
+        const domInput = document.getElementById("domanda");
+        if (domInput && t.placeholder) domInput.placeholder = t.placeholder;
+        const syncOpts = (id, arr) => {
+            const sel = document.getElementById(id);
+            if (sel && Array.isArray(arr)) Array.from(sel.options).forEach((opt, i) => { if (arr[i]) opt.text = arr[i]; });
+        };
+        syncOpts("materia", t.optMat); syncOpts("livello", t.optLiv); syncOpts("modalita", t.optMod);
+        setTxt("a11yTitle", t.a11yT); setTxt("btnContrast", t.c1); setTxt("btnLargeTxt", t.c2); setTxt("btnDyslexia", t.c3); setTxt("a11yHint", t.a11yH);
+        setTxt("faqTitle", t.faqT); setHtml("faqBody", t.faqB); setTxt("btnFaqOk", t.faqOk);
+        setTxt("authModalTitle", t.authT); setTxt("authDesc", t.authD); setTxt("lblAuthPass", t.passL); setTxt("btnLogin", t.login); setTxt("btnSignup", t.signup);
+        setTxt("plansModalTitle", t.plansT); setTxt("plansDesc", t.plansD); setTxt("btnGoPlans", t.goPlans); setTxt("btnSkipPlans", t.skipPlans);
+        document.querySelectorAll(".btn-close-modal").forEach(b => { if (t.close) b.innerText = t.close; });
     }
     function toggleBraille() {
         brailleMode = !brailleMode;
