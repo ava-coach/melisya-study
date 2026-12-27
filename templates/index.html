@@ -201,7 +201,7 @@
     const I18N = {
         Italian: {
             sub: "Dialoga con Melisya, carica appunti/PDF e preparati alle interrogazioni",
-            title: "🎓 Melisya Study — Tutor AI Personale",                  
+            title: "🎓 Melisya Study — Personal AI Tutor",                  
             eco: "Ecosistema Melisya AI",
             status: "Pronta ad aiutarti nello studio",
             welcome: "Ciao! Sono Melisya Study. Scegli la materia, allega una foto o un PDF se vuoi, e scrivimi o dettami cosa vuoi studiare oggi!",
@@ -456,7 +456,7 @@
     studyAudio.onplay = () => { studyIdle.classList.add("hidden"); studyTalking.classList.remove("hidden"); studyTalking.play().catch(()=>{}); };
     studyAudio.onended = () => { studyTalking.pause(); studyTalking.classList.add("hidden"); studyIdle.classList.remove("hidden"); };
 
-    async function toggleVoiceDictation() {
+       async function toggleVoiceDictation() {
         const btn = document.getElementById("micBtn");
         if (isDictating && mediaRec) { mediaRec.stop(); return; }
         try {
@@ -470,8 +470,10 @@
                 isDictating = false;
                 stream.getTracks().forEach(t => t.stop());
                 btn.innerText = "⏳ ...";
+                const realType = (chunks[0] && chunks[0].type) ? chunks[0].type : "audio/webm";
+                const ext = (realType.includes("mp4") || realType.includes("aac") || realType.includes("m4a")) ? "mp4" : (realType.includes("ogg") ? "ogg" : "webm");
                 const fd = new FormData();
-                fd.append("audio", new Blob(chunks, { type: "audio/webm" }), "q.webm");
+                fd.append("audio", new Blob(chunks, { type: realType }), "q." + ext);
                 const res = await fetch("/trascrivi_voce", { method: "POST", body: fd });
                 const data = await res.json();
                 if (data.testo) {
