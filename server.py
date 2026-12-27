@@ -114,9 +114,14 @@ def trascrivi_voce():
     if "audio" not in request.files:
         return jsonify({"errore": "Audio mancante"}), 400
     f = request.files["audio"]
-    temp_path = f"/tmp/study_{uuid.uuid4().hex}.webm"
+    mime = (f.mimetype or "").lower()
+    orig = (f.filename or "").lower()
+    ext = "mp4" if ("mp4" in mime or "aac" in mime or "m4a" in mime or orig.endswith((".mp4", ".m4a", ".aac"))) else ("ogg" if ("ogg" in mime or orig.endswith(".ogg")) else "webm")
+    temp_path = f"/tmp/study_{uuid.uuid4().hex}.{ext}"
     f.save(temp_path)
     try:
+        if os.path.getsize(temp_path) < 150:
+            return jsonify({"errore": "Audio troppo breve"}), 400
         with open(temp_path, "rb") as af:
             tr = client.audio.transcriptions.create(model="whisper-1", file=af)
             return jsonify({"testo": (tr.text or "").strip()})
