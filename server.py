@@ -180,12 +180,12 @@ def spiega():
         f"Regole didattiche:\n"
         f"- Rispondi interamente in {lingua_studio}.\n"
         f"- Se modalità è 'spiegazione': spiega il concetto o risolvi l'esercizio passo-passo con chiarezza, esempi concreti e struttura ordinata (senza simboli inutili per screen reader).\n"
-        f"- Se modalità è 'mappa': crea una mappa concettuale gerarchica chiara e facile da memorizzare.\n"
+        f"- Se modalità è 'mappa': disegna uno schema visivo ad albero chiaro e gerarchico usando nodi, rami e frecce (├──, └──, →) e parole chiave essenziali.\n"
         f"- Se modalità è 'interrogazione': poni UNA domanda d'esame/interrogazione mirata oppure valuta la risposta dello studente dando voto, punti forti e lacune.\n"
-        f"- Restituisci SEMPRE e SOLO un JSON valido con 3 chiavi:\n"
-        f'  "risposta": testo completo,\n'
-        f'  "sintesi_vocale": riassunto orale di 2-3 frasi chiare in {lingua_studio} da leggere ad alta voce,\n'
-        f'  "quiz": [{{"domanda": "...", "opzioni": ["A", "B", "C"], "corretta": 0}}]'
+        f"- Restituisci SEMPRE e SOLO un JSON valido con queste 3 chiavi esatte:\n"
+        f'  "risposta": "testo completo",\n'
+        f'  "sintesi_vocale": "riassunto orale di 2-3 frasi chiare in {lingua_studio} da leggere ad alta voce",\n'
+        f'  "quiz": lista di ESATTAMENTE 5 oggetti diversi tra loro (ciascuno con "domanda", "opzioni" di 3 scelte, "corretta" indice 0-2)'
     )
 
     user_content = []
