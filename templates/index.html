@@ -132,7 +132,7 @@
     <strong>Melisya Study</strong> — <span id="footerEco">Ecosistema Melisya AI</span>
     <button type="button" id="btnFaq" onclick="openModal('faqModal')">❓ Come funziona / FAQ</button>
     <button type="button" id="btnInstall" onclick="installStudyApp()">📲 Installa App</button>
-    <a href="https://melisya.app" target="_blank" rel="noopener" style="color:#0f766e; font-weight:700; margin-left:8px;">🗣️ Melisya Lingue</a>
+    <a id="footerLangs" href="https://melisya.app" target="_blank" rel="noopener" style="color:#0f766e; font-weight:700; margin-left:8px;">🗣️ Melisya Lingue</a>
     <a href="https://wealth.melisya.app" target="_blank" rel="noopener" style="color:#0f766e; font-weight:700; margin-left:8px;">🪙 Melisya Wealth</a>
     <button type="button" id="btnPlans" onclick="openModal('plansModal')">⭐ Piani Pro &amp; Family</button>
 </footer>
@@ -223,7 +223,7 @@
         },
         English: {
             sub: "Chat with Melisya, upload notes/PDFs, and prep for oral exams",
-            title: "🎓 Melisya Study — Tutor AI Personale",
+            title: "🎓 Melisya Study — Personal AI Tutor",
             eco: "Melisya AI Ecosystem",
             status: "Ready to help you study",
             welcome: "Hi! I'm Melisya Study. Choose your subject, attach a photo or PDF if you'd like, and type or dictate what you want to study today!",
@@ -368,6 +368,7 @@
         setTxt("btnDownload", t.download);
         setTxt("btnA11y", t.a11y);
         setTxt("linkLangs", t.langs);
+        setTxt("footerLangs", t.langs);
         setTxt("btnFaq", t.faq);
         setTxt("btnInstall", t.install);
         setTxt("btnPlans", t.plans);
