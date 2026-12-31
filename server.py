@@ -180,12 +180,13 @@ def spiega():
         f"Regole didattiche:\n"
         f"- Rispondi interamente in {lingua_studio}.\n"
         f"- Se modalità è 'spiegazione': spiega il concetto o risolvi l'esercizio passo-passo con chiarezza, esempi concreti e struttura ordinata (senza simboli inutili per screen reader).\n"
-        f"- Se modalità è 'mappa': disegna uno schema visivo ad albero chiaro e gerarchico usando nodi, rami e frecce (├──, └──, →) e parole chiave essenziali.\n"
+        f"- Se modalità è 'mappa': scrivi in 'risposta' una brevissima introduzione di 1-2 frasi e compila obbligatoriamente l'oggetto 'mappa' con 'centro' (titolo + emoji) e 'nodi' (lista di 4-6 rami ciascuno con 'icona' emoji, 'titolo' breve e 'punti' lista di 2-3 parole chiave).\n"
         f"- Se modalità è 'interrogazione': poni UNA domanda d'esame/interrogazione mirata oppure valuta la risposta dello studente dando voto, punti forti e lacune.\n"
-        f"- Restituisci SEMPRE e SOLO un JSON valido con queste 3 chiavi esatte:\n"
+        f"- Restituisci SEMPRE e SOLO un JSON valido con queste 4 chiavi esatte:\n"
         f'  "risposta": "testo completo",\n'
         f'  "sintesi_vocale": "riassunto orale di 2-3 frasi chiare in {lingua_studio} da leggere ad alta voce",\n'
-        f'  "quiz": [] se modalita e "mappa" o "interrogazione", altrimenti una lista di ESATTAMENTE 5 oggetti diversi tra loro (ciascuno con chiavi "domanda", "opzioni" di 3 scelte, "corretta" indice 0-2)'
+        f'  "mappa": null se modalita non e "mappa", altrimenti oggetto con chiavi "centro" e "nodi",\n'
+        f'  "quiz": [] se modalita e "mappa" o "interrogazione", altrimenti lista di ESATTAMENTE 5 oggetti diversi tra loro (ciascuno con chiavi "domanda", "opzioni" di 3 scelte, "corretta" indice 0-2)'
     )
 
     user_content = []
@@ -209,7 +210,8 @@ def spiega():
         parsed = json.loads(comp.choices[0].message.content)
         risposta = parsed.get("risposta", "")
         sintesi = parsed.get("sintesi_vocale", "")
-        quiz = parsed.get("quiz", [])
+        mappa = parsed.get("mappa") if modalita == "mappa" else None
+        quiz = [] if modalita in ("mappa", "interrogazione") else parsed.get("quiz", [])
 
         history.append({"role": "user", "content": testo_totale[:1000]})
         history.append({"role": "assistant", "content": risposta[:1200]})
@@ -219,6 +221,7 @@ def spiega():
         audio_url = genera_audio(sintesi)
         return jsonify({
             "risposta": risposta,
+            "mappa": mappa,
             "quiz": quiz,
             "audio_url": audio_url,
             "rimasti": rimasti,
@@ -226,7 +229,6 @@ def spiega():
         })
     except Exception as e:
         return jsonify({"errore": f"Errore AI: {str(e)}"}), 500
-
 @app.route("/auth/signup", methods=["POST"])
 def auth_signup():
     data = request.get_json(silent=True) or {}
