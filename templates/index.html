@@ -512,13 +512,83 @@
         else alert(data.errore || "Error");
     }
 
-    function appendChat(text, sender, quizList, audioUrl) {
+       function printConceptMap(mapHtml) {
+        const w = window.open("", "_blank");
+        if (!w) return;
+        w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Melisya Study — Concept Map</title><style>body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding:24px;background:#fff;color:#0f172a;}@media print{button{display:none;}}</style></head><body>${mapHtml}<div style="text-align:center;margin-top:20px;"><button onclick="window.print()" style="background:#2563eb;color:#fff;border:none;padding:10px 20px;border-radius:10px;font-weight:700;cursor:pointer;">🖨️ Stampa / Salva PDF</button></div></body></html>`);
+        w.document.close();
+        setTimeout(() => w.print(), 350);
+    }
+
+    function buildVisualMapElement(mapData) {
+        const wrap = document.createElement("div");
+        wrap.style.cssText = "margin-top:12px; padding:14px; background:#f8fafc; border:2px solid #cbd5e1; border-radius:14px;";
+
+        const centerBox = document.createElement("div");
+        centerBox.style.cssText = "background:linear-gradient(135deg,#1d4ed8,#4f46e5); color:#fff; padding:12px 16px; border-radius:12px; text-align:center; font-weight:800; font-size:1.05rem; box-shadow:0 4px 10px rgba(37,99,235,0.2);";
+        centerBox.innerText = mapData.centro || "Concept Map";
+        wrap.appendChild(centerBox);
+
+        const arrow = document.createElement("div");
+        arrow.style.cssText = "text-align:center; color:#64748b; font-weight:700; margin:6px 0;";
+        arrow.innerText = "⬇️  ⬇️  ⬇️";
+        wrap.appendChild(arrow);
+
+        const grid = document.createElement("div");
+        grid.style.cssText = "display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:10px;";
+
+        const palette = [
+            { bg: "#eff6ff", border: "#3b82f6", title: "#1d4ed8" },
+            { bg: "#ecfdf5", border: "#10b981", title: "#047857" },
+            { bg: "#fefce8", border: "#eab308", title: "#a16207" },
+            { bg: "#faf5ff", border: "#a855f7", title: "#7e22ce" },
+            { bg: "#fff1f2", border: "#f43f5e", title: "#be123c" },
+            { bg: "#f0fdfa", border: "#14b8a6", title: "#0f766e" }
+        ];
+
+        (mapData.nodi || []).forEach((nodo, idx) => {
+            const c = palette[idx % palette.length];
+            const card = document.createElement("div");
+            card.style.cssText = `background:${c.bg}; border:2px solid ${c.border}; border-radius:12px; padding:10px 12px;`;
+
+            const head = document.createElement("div");
+            head.style.cssText = `font-weight:800; color:${c.title}; font-size:0.95rem; margin-bottom:6px;`;
+            head.innerText = `${nodo.icona || "🔹"} ${nodo.titolo || ""}`;
+            card.appendChild(head);
+
+            const ul = document.createElement("ul");
+            ul.style.cssText = "margin:0; padding-left:18px; font-size:0.86rem; color:#1e293b; line-height:1.45;";
+            (nodo.punti || []).forEach(p => {
+                const li = document.createElement("li");
+                li.innerText = p;
+                ul.appendChild(li);
+            });
+            card.appendChild(ul);
+            grid.appendChild(card);
+        });
+
+        wrap.appendChild(grid);
+
+        const printBtn = document.createElement("button");
+        printBtn.type = "button";
+        printBtn.style.cssText = "margin-top:12px; width:100%; background:#0f172a; color:#fff; border:none; padding:8px 12px; border-radius:10px; font-weight:700; cursor:pointer; font-size:0.85rem;";
+        printBtn.innerText = "🖨️ Stampa / Salva Mappa PDF";
+        printBtn.onclick = () => printConceptMap(wrap.outerHTML);
+        wrap.appendChild(printBtn);
+
+        return wrap;
+    }
+
+    function appendChat(text, sender, quizList, audioUrl, mapData) {
         const chatBox = document.getElementById("chatBox");
         const div = document.createElement("div");
         div.className = "msg " + sender;
         div.innerText = text;
 
         if (sender === "melisya") {
+            if (mapData && Array.isArray(mapData.nodi) && mapData.nodi.length > 0) {
+                div.appendChild(buildVisualMapElement(mapData));
+            }
             if (audioUrl) {
                 const aBtn = document.createElement("button");
                 aBtn.type = "button";
@@ -592,7 +662,7 @@
                 alert(data.errore);
                 if (data.upgrade_required) openModal("plansModal");
             } else {
-                appendChat(data.risposta || "", "melisya", data.quiz, data.audio_url);
+                appendChat(data.risposta || "", "melisya", data.quiz, data.audio_url, data.mappa);
                 if (data.audio_url) { studyAudio.src = data.audio_url; studyAudio.play().catch(()=>{}); }
                 if (data.piano === "pro" || data.piano === "family" || data.rimasti >= 900) {
                     document.getElementById("quotaTag").innerText = "⭐ PRO ∞";
