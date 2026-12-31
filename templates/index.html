@@ -529,10 +529,13 @@
         centerBox.innerText = mapData.centro || "Concept Map";
         wrap.appendChild(centerBox);
 
-        const arrow = document.createElement("div");
-        arrow.style.cssText = "text-align:center; color:#64748b; font-weight:700; margin:6px 0;";
-        arrow.innerText = "⬇️  ⬇️  ⬇️";
-        wrap.appendChild(arrow);
+        const treeLine = document.createElement("div");
+        treeLine.style.cssText = "width:3px; height:18px; background:#3b82f6; margin:0 auto;";
+        wrap.appendChild(treeLine);
+
+        const crossBar = document.createElement("div");
+        crossBar.style.cssText = "height:3px; width:72%; background:#3b82f6; margin:0 auto 12px; border-radius:2px;";
+        wrap.appendChild(crossBar);
 
         const grid = document.createElement("div");
         grid.style.cssText = "display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:10px;";
@@ -554,6 +557,9 @@
             const head = document.createElement("div");
             head.style.cssText = `font-weight:800; color:${c.title}; font-size:0.95rem; margin-bottom:6px;`;
             head.innerText = `${nodo.icona || "🔹"} ${nodo.titolo || ""}`;
+            const stem = document.createElement("div");
+            stem.style.cssText = `width:3px; height:12px; background:${c.border}; margin:-22px auto 8px;`;
+            card.appendChild(stem);
             card.appendChild(head);
 
             const ul = document.createElement("ul");
