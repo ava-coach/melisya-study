@@ -185,7 +185,7 @@ def spiega():
         f"- Restituisci SEMPRE e SOLO un JSON valido con queste 3 chiavi esatte:\n"
         f'  "risposta": "testo completo",\n'
         f'  "sintesi_vocale": "riassunto orale di 2-3 frasi chiare in {lingua_studio} da leggere ad alta voce",\n'
-        f'  "quiz": lista di ESATTAMENTE 5 oggetti diversi tra loro (ciascuno con "domanda", "opzioni" di 3 scelte, "corretta" indice 0-2)'
+        f'  "quiz": [] se modalita e "mappa" o "interrogazione", altrimenti una lista di ESATTAMENTE 5 oggetti diversi tra loro (ciascuno con chiavi "domanda", "opzioni" di 3 scelte, "corretta" indice 0-2)'
     )
 
     user_content = []
